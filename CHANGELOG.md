@@ -17,6 +17,10 @@
 - 「說明」選單加入回報問題與社群討論。 / Report a problem and Community in the Help menu.
 - 從 GitHub 安裝技能（SKILL.md）：在延伸模組的搜尋框貼上網址，看過內容與授權後安裝，於訊息框輸入「/名稱」使用。 / Skills (SKILL.md) from GitHub: paste the address into the search field of the extensions panel, read the text and licence, install, and use with “/name” in the message box.
 
+**修正 / Fixed**
+
+- 略過開場影片或在播放時關閉視窗，不再可能使程式結束。 / Skipping the opening video or closing the window while it plays can no longer end the program.
+
 **變更 / Changed**
 
 - 模型頁改為先安裝引擎，再搜尋或依硬體推薦模型。 / The model page starts with the engine, then search or recommendations.
