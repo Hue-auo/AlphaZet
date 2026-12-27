@@ -1,0 +1,72 @@
+{
+  "name": "your-name-notes",
+  "publisher": "your-name",
+  "displayName": "%displayName%",
+  "description": "%description%",
+  "version": "0.1.0",
+  "engines": {
+    "vscode": "*"
+  },
+  "categories": [
+    "Other"
+  ],
+  "alphabet": {
+    "native": "your-name-notes",
+    "api": 1,
+    "features": [
+      {
+        "zh": "以本機檔案與狀態保存純文字筆記，支援即時搜尋",
+        "en": "Save plain-text notes with local files and state, with instant search",
+        "usable": true
+      },
+      {
+        "zh": "一鍵在編輯器開啟筆記，或附加至右側 AI 對話框",
+        "en": "Open a note in the editor or attach it to the AI chat box",
+        "usable": true
+      },
+      {
+        "zh": "提供 AI 工具 notes，支援新增、列出與搜尋筆記",
+        "en": "Provides the AI tool notes to add, list, and search notes",
+        "usable": true
+      }
+    ],
+    "hub": {
+      "zh": "筆記整理",
+      "en": "Notes",
+      "icon": "notebook",
+      "modes": [
+        "chat",
+        "ide"
+      ],
+      "ai": true
+    },
+    "pages": [
+      {
+        "key": "notes",
+        "file": "pages/notes.html",
+        "zh": "筆記整理",
+        "en": "Notes",
+        "icon": "notebook"
+      }
+    ],
+    "tools": [
+      {
+        "name": "notes",
+        "zh": "筆記整理",
+        "en": "Notes",
+        "page": "notes",
+        "words": [
+          "筆記",
+          "備忘",
+          "記事",
+          "note",
+          "notes",
+          "memo"
+        ],
+        "asks": false,
+        "about": "Opens the Notes page and adds, lists, or searches plain-text notes. Pass a JSON object as the body:\n{\"do\": \"add\"|\"list\"|\"search\", \"title\"?: string, \"body\"?: string, \"query\"?: string}\nUse \"add\" with \"title\" and \"body\" to create a note, \"list\" to return all saved notes, and \"search\" with \"query\" to filter notes by title or body.\nExample 1: {\"do\":\"add\",\"title\":\"Meeting summary\",\"body\":\"Follow up on spec v1\"}\nExample 2: {\"do\":\"search\",\"query\":\"spec\"}"
+      }
+    ]
+  },
+  "private": true
+}

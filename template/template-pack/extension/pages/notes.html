@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>筆記整理</title>
+  <link rel="stylesheet" href="notes.css" />
+  <script src="/az.js"></script>
+</head>
+<body>
+  <div id="app" class="app">
+    <header class="topbar">
+      <label class="sr-only" for="search-input" id="search-label">搜尋筆記</label>
+      <input id="search-input" class="input" type="search" autocomplete="off" />
+      <button id="new-btn" class="btn btn-primary" type="button"></button>
+    </header>
+
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+
+    <main class="layout">
+      <section class="pane list-pane" aria-labelledby="list-heading">
+        <h2 id="list-heading" class="pane-title"></h2>
+        <ul id="note-list" class="note-list" role="listbox"></ul>
+        <p id="empty-hint" class="empty-hint" hidden></p>
+      </section>
+
+      <section class="pane editor-pane" aria-labelledby="editor-heading">
+        <h2 id="editor-heading" class="pane-title"></h2>
+        <label class="field-label" for="title-input" id="title-label"></label>
+        <input id="title-input" class="input" type="text" maxlength="120" />
+
+        <label class="field-label" for="body-input" id="body-label"></label>
+        <textarea id="body-input" class="textarea" rows="8"></textarea>
+
+        <div class="actions">
+          <button id="save-btn" class="btn btn-primary" type="button"></button>
+          <button id="open-btn" class="btn" type="button"></button>
+          <button id="ai-btn" class="btn" type="button"></button>
+          <button id="delete-btn" class="btn btn-warn" type="button"></button>
+        </div>
+
+        <div id="confirm-bar" class="confirm-bar" hidden>
+          <span id="confirm-text"></span>
+          <div class="confirm-actions">
+            <button id="confirm-yes" class="btn btn-warn" type="button"></button>
+            <button id="confirm-no" class="btn" type="button"></button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="notes.js"></script>
+</body>
+</html>

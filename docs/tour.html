@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AlphaZet 開始使用</title>
+<style>
+:root{--bg:#181818;--win:#1f1f1f;--pan:#242424;--raise:#2f3236;--line:#3a3d41;--fg:#dcdcdc;--dim:#a3a7ab;--acc:#a4b3c2;--on:#181818;--ok:#6eb492;--warn:#cdac70;--bad:#d27e79;--mono:"Cascadia Mono",Consolas,monospace;color-scheme:dark}
+:root.light{--bg:#f3f4f6;--win:#fff;--pan:#f7f8fa;--raise:#e6e9ed;--line:#d4d8dd;--fg:#1f2328;--dim:#5d656e;--acc:#475c70;--on:#fff;--ok:#2f7d54;--warn:#8a6414;--bad:#b23c36;color-scheme:light}.light .k{color:#7a4fa3}.light .s{color:#2f7d54}.light .f{color:#2c5f94}.light .c{color:#767d85}.light .pri:hover{background:#3b4e60}.light .cmp{background:#ffffff99}.light #end{background:#f3f4f6e6}.light #ring{box-shadow:0 0 0 4000px #1f23281f}.light .flow{background-image:radial-gradient(#c9ced4 1px,transparent 1px)}.light .shade{background:#475c7030}
+*{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:var(--line) transparent}html,body{margin:0;height:100%}body{background:var(--bg);color:var(--fg);font:15px/1.6 "Segoe UI","Microsoft JhengHei UI",sans-serif;display:flex;flex-direction:column;overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;background:none;border:1px solid transparent;border-radius:7px;padding:5px 12px;white-space:nowrap}
+button:hover{background:var(--raise)}:focus-visible{outline:2px solid var(--acc);outline-offset:1px}button:disabled{opacity:.45;cursor:default}
+.pri{background:var(--acc);color:var(--on);font-weight:600}.pri:hover{background:#b7c4d1}.out{border-color:var(--line)}
+select,input[type=text]{background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:5px 9px}
+kbd{font:12px var(--mono);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 6px;color:var(--dim)}
+h2,h3,p{margin:0}.dim{color:var(--dim)}.sm{font-size:13px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.grow{flex:1;min-width:0}.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+/* one title and one sentence on top; steps and buttons at the bottom */
+#coach{display:flex;gap:24px;align-items:flex-start;padding:20px 28px 16px}#coach .txt{flex:1;min-width:0}#coach h2{font-size:23px;line-height:1.35;font-weight:600}#coach p{color:var(--dim);margin-top:2px}#skip{color:var(--dim)}
+#stage{flex:1;min-height:0;padding:0 28px}#nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:14px 28px 16px}#nav>button{min-width:124px;padding:8px 22px;justify-self:start}#nav>#next{justify-self:end}#dots{display:flex}#dots button{padding:11px 7px;border:0;background:none}#dots i{display:block;width:8px;height:8px;border-radius:4px;background:#565b61;transition:width .25s,background .25s}#dots button:hover i{background:var(--fg)}#dots .done i{background:#7f8b97}#dots [aria-current] i{width:26px;background:var(--acc)}
+.demo #coach,.demo #nav{display:none}.demo #stage{padding:0}.demo #win{border:0;border-radius:0}
+/* mock window */
+#win{position:relative;height:100%;background:var(--win);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+#tb{display:flex;align-items:center;gap:12px;height:42px;flex:none;padding:0 12px;border-bottom:1px solid var(--line)}#tb b{font-weight:600}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;padding:2px}.seg button{padding:2px 12px}.seg button[aria-pressed=true]{background:var(--acc);color:var(--on)}
+#main{position:relative;flex:1;min-height:0;display:flex}#sb{display:flex;gap:16px;height:25px;flex:none;align-items:center;padding:0 12px;border-top:1px solid var(--line);font-size:12px;color:var(--dim)}
+#act{width:0;overflow:hidden;transition:width .3s;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:4px;padding-top:6px;align-items:center;flex:none}.ide #act{width:46px}#act svg{width:20px;height:20px;margin:7px 0;stroke:var(--dim);fill:none;stroke-width:1.6}
+#view{flex:1;min-width:0;min-height:0;display:flex;overflow:auto}#view.fix{overflow:hidden}
+#ring{position:absolute;pointer-events:none;border:2px solid var(--acc);border-radius:9px;box-shadow:0 0 0 4000px #0a0a0a4d;transition:all .3s;z-index:20}#ring[hidden],#tip[hidden]{display:none}
+#tip{position:absolute;z-index:21;pointer-events:none;background:var(--acc);color:var(--on);font-weight:600;border-radius:9px;padding:7px 14px;max-width:min(340px,90%);box-shadow:0 6px 22px #0009}#tip::before{content:"";position:absolute;left:var(--x);width:11px;height:11px;margin-left:-5px;background:inherit;transform:rotate(45deg);top:-5px}#tip.up::before{top:auto;bottom:-5px}#tip kbd{color:var(--on);border-color:#18181866;margin-left:9px;font-weight:400}
+/* chat mode */
+.chat{display:grid;grid-template-columns:210px 1fr 220px;width:100%}.chat>div{padding:14px;min-width:0}.chat>div+div{border-left:1px solid var(--line)}.li{display:block;width:100%;text-align:left;padding:5px 9px;overflow:hidden;text-overflow:ellipsis}.li.on{background:var(--raise)}
+.msgs{display:flex;flex-direction:column;gap:14px;max-width:720px;margin:0 auto}.me{align-self:flex-end;background:var(--raise);border-radius:12px;padding:7px 13px}.ask{margin-top:auto;border:1px solid var(--line);border-radius:12px;padding:9px 13px;color:var(--dim)}
+.in{animation:in .35s}@keyframes in{from{opacity:.85}}
+/* dock */
+.split{display:flex;flex:1;min-width:0;min-height:0}.split.v{flex-direction:column}.split>.cell{display:flex;min-width:0;min-height:0}.bar{flex:none;background:var(--line);width:1px;position:relative;cursor:col-resize}.v>.bar{width:auto;height:1px;cursor:row-resize}.bar::after{content:"";position:absolute;inset:-4px}
+.pane{position:relative;flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;background:var(--win)}.tabs{display:flex;background:var(--pan);border-bottom:1px solid var(--line);flex:none;overflow:hidden}.tabs button{border-radius:0;padding:5px 13px;cursor:grab;touch-action:none;font-size:13px;color:var(--dim);border-right:1px solid var(--line)}.tabs button.on{background:var(--win);color:var(--fg)}.tabs button.held{background:var(--acc);color:var(--on)}
+.body{flex:1;overflow:hidden;padding:9px 13px;font-size:13px}pre{margin:0;font:13px/1.65 var(--mono);white-space:pre-wrap}.k{color:#b9b0cf}.s{color:#9cc3ad}.f{color:#a9c0d6}.c{color:#84898f}
+.cmp{position:absolute;inset:0;z-index:9;display:grid;place-items:center;background:#18181888}.cmp>div{display:grid;grid-template:repeat(3,38px)/repeat(3,38px);gap:4px}.cmp button{padding:0;background:var(--raise);border:1px solid var(--acc)}.cmp button:hover,.cmp button.hot{background:var(--acc);color:var(--on)}
+.shade{position:absolute;z-index:8;background:#a4b3c240;border:1px solid var(--acc);pointer-events:none;transition:inset .12s;display:grid;place-items:center;font-size:14px;color:var(--fg)}.shade span{background:var(--bg);border-radius:7px;padding:3px 12px}.ghost{position:fixed;z-index:50;pointer-events:none;background:var(--acc);color:var(--on);border-radius:6px;padding:3px 11px;font-size:13px}
+/* pages */
+.scene{position:relative;height:190px;border-radius:9px;overflow:hidden;background:linear-gradient(#b9785e,#d8a27a 55%,#6b7f8e 55%,#3f5261)}.scene i{position:absolute;display:block}.sun{width:44px;height:44px;border-radius:50%;background:#f3d9a8;left:62%;top:50px}.sea{inset:55% 0 0;background:repeating-linear-gradient(#ffffff12 0 1px,transparent 1px 9px)}.boat{width:74px;height:20px;left:30%;top:58%;background:#7d3f35;border-radius:3px 3px 22px 22px}.boat::before{content:"";position:absolute;left:34px;bottom:20px;border:20px solid transparent;border-bottom:44px solid #e9e4da;border-top:0;border-left-width:0}
+.scene.film .boat{animation:sail 6s ease-in-out infinite alternate}.scene.film::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--acc);transform-origin:left;animation:bar 6s linear infinite}@keyframes sail{to{left:58%}}@keyframes bar{from{transform:scaleX(0)}}
+.cube{display:none!important}.scene.box,.scene.game{background:radial-gradient(#3a424b 1px,transparent 1px) 0 0/16px 16px var(--bg)}.scene.box>:not(.cube),.scene.game>:not(.cube){display:none}.scene.box .cube,.scene.game .cube{display:block!important;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;animation:spin 9s linear infinite}.cube i{width:92px;height:92px;left:-46px;top:-46px;background:#a4b3c226;border:1px solid var(--acc)}.cube i:nth-child(1){transform:translateZ(46px)}.cube i:nth-child(2){transform:rotateY(90deg) translateZ(46px)}.cube i:nth-child(3){transform:rotateX(90deg) translateZ(46px)}.scene.game .cube i{background:repeating-linear-gradient(45deg,#6eb49230 0 10px,#a4b3c220 10px 20px);border-color:var(--ok)}@keyframes spin{from{transform:rotateX(-22deg) rotateY(0)}to{transform:rotateX(-22deg) rotateY(360deg)}}
+.page{flex:1;padding:18px 22px;min-width:0}.page>.row:first-child{margin-bottom:14px}.page h3{font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:10px}.card{background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:13px 15px;min-width:0}.card.lead{border-color:var(--acc)}.card h4{margin:0;font-size:15px;display:flex;gap:8px;align-items:center}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none}.prog{height:3px;background:var(--line);border-radius:2px;overflow:hidden;margin-top:9px}.prog i{display:block;height:100%;width:0;background:var(--acc)}
+.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr);gap:14px}.two>div{min-width:0;display:flex;flex-direction:column;gap:12px}
+.meter{display:grid;grid-template-columns:64px 1fr 92px;gap:10px;align-items:center;font-size:13px;margin-top:8px}.meter span:last-child{font-family:var(--mono);text-align:right}.meter .t{height:7px;background:var(--bg);border-radius:4px;overflow:hidden}.meter .t i{display:block;height:100%;background:var(--acc);transition:width .25s}
+canvas{display:block;width:100%}.diff{font:13px/1.7 var(--mono)}.diff div{padding:0 9px;white-space:pre-wrap}.del{background:#d27e7926}.add{background:#6eb49226}
+.packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}.packs .card{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;padding:10px 14px 7px}.packs .do{display:flex;gap:4px;grid-row:1/3;grid-column:2}.packs .prog{grid-column:1/3;margin-top:5px}.packs .card.on{border-color:var(--acc)}
+.pv{margin-top:14px;border:1px solid var(--line);border-radius:10px;background:var(--pan);padding:14px 16px}
+.flow{position:relative;height:210px;background:radial-gradient(#3a3f45 1px,transparent 1px) 0 0/18px 18px;border:1px solid var(--line);border-radius:8px;overflow:hidden}.flow svg{position:absolute;inset:0;width:100%;height:100%}.node{position:absolute;touch-action:none;cursor:grab;background:var(--raise);border:1px solid var(--line);border-radius:8px;padding:5px 12px;font-size:13px;user-select:none}.node.run{border-color:var(--acc)}.node.done{border-color:var(--ok)}
+.glass{background:linear-gradient(150deg,#ffffff17,#ffffff08);border:1px solid #ffffff2b;backdrop-filter:blur(14px)}.hosts{background:linear-gradient(120deg,#2b343e,#23292f 55%,#343b44);border-radius:9px;padding:14px}
+textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:8px;font:13px/1.55 var(--mono);resize:none}
+#end{position:absolute;inset:0;z-index:30;display:grid;place-items:center;background:#181818e0;overflow:auto;padding:16px}#end[hidden]{display:none}#end>div{max-width:620px;background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:28px 32px}#end h2{font-size:26px;margin-bottom:8px}#end ul{padding:0;margin:18px 0;list-style:none;display:grid;gap:9px}#end li b{display:block}
+@media(max-width:760px){.chat{grid-template-columns:1fr}.chat>div:first-child,.chat>div:last-child{display:none}.two{grid-template-columns:1fr}#coach,#stage,#nav{padding-left:14px;padding-right:14px}#coach h2{font-size:19px}#nav>button{min-width:92px;padding:8px 14px}.ide #act{width:0}}
+@media(max-height:620px){#coach{padding-top:12px;padding-bottom:10px}#coach p{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body data-host="web">
+<div id="coach"><div class="txt"><h2 id="ct"></h2><p id="cd"></p></div><button id="skip" hidden></button></div>
+<div id="stage"><div id="win"><div id="tb"></div><div id="main"><div id="act"></div><div id="view"></div><div id="ring" hidden></div><div id="end" hidden></div></div><div id="sb"></div><div id="tip" role="status" hidden></div></div></div>
+<div id="nav"></div>
+<script>
+'use strict';
+if(new URLSearchParams(location.search).get('theme')==='light')document.documentElement.classList.add('light');
+const Q=new URLSearchParams(location.search),EN=Q.get('lang')==='en',T=(z,e)=>EN?(window.WORDS&&WORDS[e])||e:z,$=i=>document.getElementById(i),DEMO=Q.get('demo');
+const APP=!!window.ipc||document.body.dataset.host==='app',tell=o=>{if(window.ipc)window.ipc.postMessage(JSON.stringify(o))};
+document.documentElement.lang=EN?'en':'zh-Hant';if(EN)document.title='AlphaZet: getting started';if(DEMO)document.body.classList.add('demo');
+// h('div.card',{onclick},child,…)
+function h(s,a,...k){const[t,...c]=s.split('.'),e=document.createElement(t);if(c.length)e.className=c.join(' ');if(a&&(a.nodeType||typeof a!=='object'||Array.isArray(a))){k.unshift(a);a=null}for(const n in a||{}){if(n.startsWith('on'))e[n]=a[n];else if(n==='style')e.style.cssText=a[n];else if(a[n]!==false&&a[n]!=null)e.setAttribute(n,a[n]===true?'':a[n])}for(const x of k.flat())if(x!=null&&x!==false)e.append(x);return e}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const icon=p=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.innerHTML=`<path d="${p}"/>`;return s};
+
+let S;const fresh=()=>({step:0,done:[],mode:'chat',scene:'work',tree:base(),held:null,agents:agents(),fail:true,model:0,diff:null,packs:{},pack:null,run:0});
+const PANEL={files:T('檔案總管','Explorer'),edit:'main.rs',ai:T('AI 助手','AI assistant'),term:T('終端機','Terminal')};
+const leaf=(...t)=>({t,a:0}),split=(d,r,x,y)=>({d,r,x,y});
+function base(){return split('h',.2,leaf('files'),split('h',.68,split('v',.66,leaf('edit'),leaf('term')),leaf('ai')))}
+const agents=()=>[['Claude Code',T('主控','Lead'),'claude'],['Codex',T('外包池','Pool'),'codex'],['Antigravity',T('外包池','Pool'),'agy'],['Kimi',T('備援','Backup'),'kimi'],['DeepSeek',T('備援','Backup'),'deepseek']].map(([n,r,c])=>({n,r,c,s:'ok',v:null}));
+const ROLES=[T('主控','Lead'),T('外包池','Pool'),T('備援','Backup')];
+
+const STEPS=[
+ {n:T('雙模切換','Two modes'),t:T('一個開關，從聊天變成開發環境','One switch from chat to a full IDE'),d:T('平常只有對話，要寫程式時再展開檔案、編輯器與 AI。','Just a chat by default; files, editor and AI open when you code.'),a:T('按「開發」','Press “IDE”'),k:'Ctrl+Alt+M',scene:'work',mode:'chat',at:'#ide'},
+ {n:T('面板佈局','Layout'),t:T('面板想放哪，就拖到哪','Drag panels wherever you want them'),d:T('抓住標題拖過去就好：靠邊是分割，放中間是合併成分頁。','Grab a title and drag it: near an edge it splits, in the middle it becomes a tab.'),a:T('按住這裡，拖到別的面板再放開','Hold here, drag to another panel and let go'),scene:'work',mode:'ide',at:'[data-p=term]'},
+ {n:T('AI 代理','AI agents'),t:T('幾套 AI 代理，一頁管好','All your AI agents on one page'),d:T('誰就緒、誰主控一眼看懂；只啟動你安裝的官方程式，不碰登入憑證。','See who is ready and who leads. Only your installed official programs run; credentials are never touched.'),a:T('按「檢查更新」','Press “Check for updates”'),scene:'agents',mode:'ide',at:'#upd'},
+ {n:T('本機模型','Local models'),t:T('選好模型就能離線使用','Pick a model and work offline'),d:T('邊回答邊看得到記憶體與速度；AI 要改程式，永遠先問你。','Watch memory and speed while it answers; the AI always asks before it changes code.'),a:T('按「送出」','Press “Send”'),scene:'local',mode:'ide',at:'#send'},
+ {n:T('延伸套件','Packs'),t:T('需要什麼，才裝什麼','Install only what you need'),d:T('套件不安裝就不佔空間，也不會在背景執行。','A pack you do not install takes no space and runs nothing.'),a:T('選一個安裝，馬上試用','Install one and try it'),scene:'packs',mode:'ide',at:'.packs'}];
+
+/* ---- frame ---- */
+function coach(){
+ const st=STEPS[S.step],i=S.step,k=$('skip');$('ct').textContent=st.t;$('cd').textContent=st.d;
+ k.hidden=!!window.ipc;k.textContent=T('略過','Skip');k.title='Esc';k.onclick=skip;
+ $('nav').replaceChildren(h('button.out',{disabled:!i,onclick:()=>go(i-1)},T('上一步','Back')),
+  h('div',{id:'dots'},STEPS.map((x,j)=>h('button'+(S.done[j]?'.done':''),{onclick:()=>go(j),title:x.n,'aria-label':`${j+1}. ${x.n}`,'aria-current':j===i?'step':null},h('i')))),
+  h('button'+(S.done[i]?'.pri':'.out'),{id:'next',onclick:next},i<4?T('下一步','Next'):T('完成','Finish')));
+}
+function next(){S.step<4?go(S.step+1):end()}
+function skip(){if(APP)leave('close');else end()}
+function go(i){S.step=i;tell({cmd:'step',step:i});const s=STEPS[i];S.scene=s.scene;S.mode=S.done[i]&&!i?'ide':s.mode;S.held=null;S.run++;$('end').hidden=true;coach();frame();spot(S.done[i]?null:s.at)}
+function did(i){if(DEMO||S.step!==i)return;S.done[i]=true;spot(null);coach()}
+let at=null,say=null,shown='',demo;
+// Frames what to press and puts the hint right next to it.
+function spot(q,text){
+ at=q;say=text;demo?.cancel();demo=null;const r=$('ring'),t=$('tip'),e=q&&!DEMO&&$('win').querySelector(q);r.hidden=t.hidden=!e;if(!e)return;
+ const a=e.getBoundingClientRect(),b=$('main').getBoundingClientRect(),w=$('win').getBoundingClientRect(),st=STEPS[S.step];
+ r.style.cssText=`left:${a.left-b.left-4}px;top:${a.top-b.top-4}px;width:${a.width+8}px;height:${a.height+8}px`;
+ t.replaceChildren(text||st.a,!text&&st.k?h('kbd',st.k):'');t.style.left='0';
+ const c=a.left+a.width/2-w.left,x=Math.max(8,Math.min(w.width-t.offsetWidth-10,c-t.offsetWidth/2)),up=a.bottom+t.offsetHeight+22>w.bottom;
+ t.className=up?'up':'';t.style.left=x+'px';t.style.top=(up?a.top-w.top-t.offsetHeight-17:a.bottom-w.top+15)+'px';t.style.setProperty('--x',c-x+'px');
+ if(q==='[data-p=term]'&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const to=$('win').querySelector('[data-p=ai]').closest('.pane').getBoundingClientRect(),g=h('div.ghost',{style:`left:${a.left}px;top:${a.top}px;opacity:0`},PANEL.term);document.body.append(g);
+  const m=`translate(${to.left+to.width/2-a.left-30}px,${to.top+to.height*.7-a.top}px)`;demo=g.animate([{opacity:0},{opacity:.95,offset:.15,transform:'none'},{opacity:.95,offset:.75,transform:m},{opacity:0,transform:m}],{duration:2200,delay:500,iterations:3,easing:'ease-in-out'});demo.onfinish=demo.oncancel=()=>g.remove()}
+}
+addEventListener('resize',()=>spot(at,say));
+function frame(){
+ const tb=$('tb');tb.textContent='';$('main').className=S.mode;
+ const m=(k,l)=>h('button',{id:k,'aria-pressed':String(S.mode===k),onclick:()=>{S.mode=k;S.scene='work';frame();if(k==='ide')did(0)}},l);
+ tb.append(h('b','AlphaZet'),S.scene!=='work'?h('span.dim',DEMO?PACKS[DEMO]?.n||'':STEPS[S.step].n):h('div.seg',{id:'mode'},m('chat',T('對話','Chat')),m('ide',T('開發','IDE'))),h('span.grow'));
+ if(S.scene==='work'&&S.mode==='ide')tb.append(h('button.out.sm',{onclick:()=>{S.tree=base();S.held=null;frame()}},T('還原佈局','Reset layout')));
+ const a=$('act');if(!a.children.length)['M4 4h7l2 3h7v13H4z','M10 4a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM15 15l5 5','M6 3v12M6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 9c0 6-12 3-12 6','M6 4l13 8-13 8z','M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z'].forEach(p=>a.append(icon(p)));
+ const v=$('view');v.textContent='';v.className=S.scene==='work'?'fix':'';v.append(S.scene==='work'?(S.mode==='chat'?chat():dock(S.tree)):S.scene==='agents'?agentPage():S.scene==='local'?localPage():packPage());if(shown!==S.scene+S.mode){shown=S.scene+S.mode;v.firstChild.classList.add('in')}
+ $('sb').replaceChildren(...[S.mode==='chat'?T('對話','Chat'):'main','Rust',S.scene==='local'||DEMO==='local'?models()[S.model].n:T('就緒','Ready')].map(x=>h('span',x)),h('span.grow'),h('span',T('互動示範，數值為模擬','Interactive demo, simulated figures')));
+}
+
+/* ---- step 1 ---- */
+function chat(){return h('div.chat',
+ h('div',h('p.sm.dim',T('對話','Chats')),[T('旅遊行程規劃','Trip plan'),T('解釋這段程式','Explain this code'),T('週報草稿','Weekly report')].map((x,i)=>h('div.li'+(i===1?'.on':''),x))),
+ h('div',{style:'display:flex;flex-direction:column'},h('div.msgs',{style:'width:100%'},h('div.me',T('這個函式在做什麼？','What does this function do?')),h('div',T('它讀取設定檔；如果檔案不存在，就使用預設值。','It reads the settings file and falls back to defaults when the file is missing.'))),h('div.ask',T('輸入訊息…','Type a message…'))),
+ h('div',h('p.sm.dim',T('筆記本','Notebooks')),[T('專案筆記','Project notes'),T('會議記錄','Meeting notes')].map(x=>h('div.li',x))))}
+
+/* ---- step 2: a small dock tree ---- */
+function body(p){
+ if(p==='files')return h('div.body',['src','　main.rs','　config.rs','　ui.rs','Cargo.toml','README.md'].map(x=>h('div',x)));
+ if(p==='term')return h('div.body',h('pre','> cargo run\n   Compiling demo v0.1.0\n    Finished in 0.84s\n',h('span.s','Hello, AlphaZet!')));
+ if(p==='ai')return h('div.body',h('div',T('需要我幫忙看這個檔案嗎？','Shall I look at this file for you?')),h('div.dim',{style:'margin-top:8px'},T('選取程式碼後，可直接詢問。','Select some code and ask about it.')));
+ return h('div.body',h('pre',h('span.k','fn '),h('span.f','main'),'() {\n    ',h('span.k','let '),'config = Config::',h('span.f','load'),'();\n    ',h('span.f','println!'),'(',h('span.s','"Hello, {}!"'),', config.name);\n}\n\n',h('span.c',T('// 拖動面板標題，試試看','// Drag a panel title to try it'))))}
+function dock(n){
+ if(n.t){const e=h('div.pane',h('div.tabs',n.t.map((p,i)=>h('button'+(i===n.a?'.on':'')+(S.held===p?'.held':''),{'data-p':p,onpointerdown:ev=>grab(ev,p,n),onkeydown:ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();hold(p,n)}}},PANEL[p]))),body(n.t[n.a]));e.node=n;
+  if(S.held&&!(n.t.length===1&&n.t[0]===S.held))e.append(compass(z=>place(S.held,n,z)));return e}
+ const a=h('div.cell',{style:`flex:${n.r} 1 0`},dock(n.x)),b=h('div.cell',{style:`flex:${1-n.r} 1 0`},dock(n.y)),bar=h('div.bar'),e=h('div.split'+(n.d==='v'?'.v':''),a,bar,b);
+ bar.onpointerdown=ev=>{ev.preventDefault();bar.setPointerCapture(ev.pointerId);const r=e.getBoundingClientRect();bar.onpointermove=m=>{n.r=Math.max(.12,Math.min(.88,n.d==='v'?(m.clientY-r.top)/r.height:(m.clientX-r.left)/r.width));a.style.flex=`${n.r} 1 0`;b.style.flex=`${1-n.r} 1 0`};bar.onpointerup=()=>bar.onpointermove=null};return e}
+const ZONES=[['t','↑',2,T('分割到上方','Split above')],['l','←',4,T('分割到左邊','Split left')],['c','▣',5,T('合併成分頁','Merge as a tab')],['r','→',6,T('分割到右邊','Split right')],['b','↓',8,T('分割到下方','Split below')]];
+function compass(f){return h('div.cmp',h('div',ZONES.map(([z,l,c,n])=>h('button',{'data-z':z,'aria-label':n,title:n,style:`grid-area:${Math.ceil(c/3)}/${(c-1)%3+1}`,onclick:()=>f(z)},l))))}
+function hold(p,n){n.a=n.t.indexOf(p);S.held=S.held===p?null:p;spot(null);frame()}
+function remove(n,p){if(n.t){const i=n.t.indexOf(p);if(i>=0){n.t.splice(i,1);n.a=Math.min(n.a,Math.max(0,n.t.length-1))}return n.t.length?n:null}n.x=remove(n.x,p);n.y=remove(n.y,p);return n.x&&n.y?n:n.x||n.y}
+function swap(n,a,b){if(n===a)return b;if(!n.t){n.x=swap(n.x,a,b);n.y=swap(n.y,a,b)}return n}
+function place(p,n,z){S.held=null;if(!(n.t.length===1&&n.t[0]===p)){S.tree=remove(S.tree,p);if(z==='c'){n.t.push(p);n.a=n.t.length-1}else{const l=leaf(p),d=z==='l'||z==='r'?'h':'v';S.tree=swap(S.tree,n,z==='l'||z==='t'?split(d,.4,l,n):split(d,.6,n,l))}}frame();did(1)}
+function grab(ev,p,src){
+ if(ev.button)return;ev.preventDefault();const x0=ev.clientX,y0=ev.clientY;let g,over,z,shade,cmp;
+ const clear=()=>{shade?.remove();cmp?.remove();shade=cmp=null};
+ const move=m=>{if(!g){if(Math.hypot(m.clientX-x0,m.clientY-y0)<6)return;spot(null);g=h('div.ghost',PANEL[p]);document.body.append(g)}
+  g.style.left=m.clientX+12+'px';g.style.top=m.clientY+10+'px';const e=[...$('view').querySelectorAll('.pane')].find(q=>{const r=q.getBoundingClientRect();return m.clientX>=r.left&&m.clientX<r.right&&m.clientY>=r.top&&m.clientY<r.bottom});
+  if(!e||(e.node===src&&src.t.length===1)){clear();over=null;return}
+  if(over!==e){clear();over=e;cmp=compass(()=>{});cmp.style.cssText='background:none;opacity:0';shade=h('div.shade',h('span'));e.append(shade,cmp)}
+  const r=e.getBoundingClientRect(),fx=(m.clientX-r.left)/r.width,fy=(m.clientY-r.top)/r.height,hit=document.elementFromPoint(m.clientX,m.clientY)?.dataset?.z,m4=Math.min(fx,1-fx,fy,1-fy);
+  z=hit||(m4>.28?'c':m4===fx?'l':m4===1-fx?'r':m4===fy?'t':'b');shade.firstChild.textContent=ZONES.find(q=>q[0]===z)[3];shade.style.inset={c:'0',l:'0 50% 0 0',r:'0 0 0 50%',t:'0 0 50% 0',b:'50% 0 0 0'}[z];cmp.querySelectorAll('button').forEach(b=>b.classList.toggle('hot',b.dataset.z===z))};
+ const up=()=>{removeEventListener('pointermove',move);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);if(!g)return hold(p,src);g.remove();const t=over;clear();if(t)place(p,t.node,z)};
+ addEventListener('pointermove',move);addEventListener('pointerup',up);addEventListener('pointercancel',up)}
+
+/* ---- step 3 ---- */
+function agentPage(){
+ const say=S.note||T('主控負責規劃，外包池分頭做，備援在額度用完時接手。','The lead plans, the pool works in parallel, a backup takes over when quota runs out.');
+ return h('div.page',h('div.row',h('h3',T('AI 代理總控','Agent console')),h('span.grow'),h('button.pri',{id:'upd',onclick:check},T('檢查更新','Check for updates')),h('button.out',{onclick:failover},T('模擬主控額度用完','Simulate lead out of quota'))),
+ h('p.dim',{style:'margin-bottom:12px'},say),
+ h('label.row',{style:'margin-bottom:12px'},h('input',{type:'checkbox',checked:S.fail,onchange:e=>S.fail=e.target.checked}),T('額度用完時自動交給備援','Hand over to a backup automatically')),
+ h('div.grid',S.agents.map(a=>h('div.card'+(a.r===ROLES[0]?'.lead':''),h('h4',h('span.dot',{style:a.s==='out'?'background:var(--bad)':''}),a.n,h('span.grow'),h('code.dim.sm',a.c)),
+  h('p.sm.'+(a.s==='out'?'bad':a.v==='new'?'warn':'dim'),a.s==='out'?T('額度用完，稍後恢復','Out of quota for now'):a.v==='busy'?T('檢查中…','Checking…'):a.v==='new'?T('有新版本','Update available'):a.v==='ok'?T('已是最新版本','Up to date'):T('已就緒','Ready')),
+  h('div.prog',h('i',{style:`width:${a.p||0}%`})),
+  h('div.row',{style:'margin-top:9px'},h('select',{'aria-label':T('角色','Role'),onchange:e=>{if(e.target.value===ROLES[0])S.agents.forEach(b=>{if(b.r===ROLES[0])b.r=ROLES[1]});a.r=e.target.value;frame()}},ROLES.map(r=>h('option',{selected:r===a.r},r))),a.v==='new'?h('button.pri.sm',{onclick:()=>update(a)},T('更新','Update')):null)))))}
+const redraw=(n,s)=>{if(S.run===n&&S.scene===s)frame()};
+async function check(){const n=S.run;S.agents.forEach(a=>{a.v='busy';a.p=20});frame();did(2);for(const[i,a]of S.agents.entries()){await wait(260);a.p=0;a.v=i===1||i===2?'new':'ok';redraw(n,'agents')}}
+async function update(a){const n=S.run;for(let p=10;p<=100;p+=15){a.p=p;redraw(n,'agents');await wait(90)}a.p=0;a.v='ok';redraw(n,'agents')}
+function failover(){const l=S.agents.find(a=>a.r===ROLES[0]);if(!l)return;l.s='out';const b=S.agents.find(a=>a.r===ROLES[2]&&a.s==='ok')||S.agents.find(a=>a!==l&&a.s==='ok');if(S.fail&&b){l.r=ROLES[2];b.r=ROLES[0];S.note=T(`${l.n} 額度用完，已自動交給 ${b.n}，工作不中斷。`,`${l.n} ran out of quota; ${b.n} took over and work continues.`)}else S.note=T(`${l.n} 額度用完，工作已暫停，等你決定。`,`${l.n} ran out of quota; work is paused until you decide.`);frame()}
+
+/* ---- step 4 ---- */
+const MODELS=[{n:T('小型模型 8B','Small model 8B'),ram:2.1,vram:6.2,tps:62},{n:T('中型模型 12B','Medium model 12B'),ram:2.8,vram:9.4,tps:41},{n:T('程式模型 14B','Coding model 14B'),ram:3.0,vram:10.8,tps:36}];
+const BIG=[{n:T('大型模型 30B','Large model 30B'),ram:9.4,vram:14.2,tps:38},{n:T('大型模型 20B','Large model 20B'),ram:3.1,vram:12.6,tps:57}],models=()=>DEMO==='local'?[BIG[eng]]:MODELS;
+let L={ram:0,vram:0,tps:0,h:[]};
+const meter=(k,v,max,u)=>h('div.meter',h('span',k),h('div.t',h('i',{style:`width:${Math.min(100,v/max*100)}%`})),h('span',v.toFixed(1)+' '+u));
+function monitor(){const c=h('canvas',{height:70,'aria-hidden':'true'}),e=h('div.card',{id:'mon'},h('h4',T('硬體監控','Hardware monitor')),meter('RAM',L.ram,32,'GB'),meter('VRAM',L.vram,24,'GB'),meter(T('速度','Speed'),L.tps,90,'tok/s'),h('div',{style:'margin-top:10px'},c));requestAnimationFrame(()=>{const w=c.width=c.clientWidth||300,g=c.getContext('2d');g.strokeStyle='#a4b3c2';g.lineWidth=2;g.beginPath();L.h.forEach((v,i)=>{const x=i/59*w,y=66-v/90*60;i?g.lineTo(x,y):g.moveTo(x,y)});g.stroke()});return e}
+function localPage(){
+ const m=models()[S.model],out=h('div',{id:'out',style:'min-height:52px'},S.said||h('span.dim',T('回答會顯示在這裡。','The answer appears here.')));
+ return h('div.page',h('div.row',h('h3',T('本機模型','Local models')),h('select',{id:'model','aria-label':T('選擇模型','Model'),onchange:e=>{S.model=e.target.selectedIndex;L={ram:0,vram:0,tps:0,h:[]};S.run++;frame()}},models().map((x,i)=>h('option',{selected:i===S.model},x.n))),DEMO==='local'?h('span.dim.sm',['Strata','llama.cpp'][eng]):null),
+ h('div.two',h('div',h('div.card',h('div.row',h('input.grow',{type:'text',id:'ask',value:T('幫我處理設定檔不存在的情況','Handle a missing settings file'),oninput:()=>{if(S.busy){S.pause=true;$('hum').textContent=T('你正在輸入，AI 已暫停。','You are typing, so the AI has paused.')}}}),h('button.pri',{id:'send',onclick:ask},T('送出','Send'))),h('p.sm.ok',{id:'hum',style:'min-height:21px;margin-top:5px'}),out),diffCard()),h('div',monitor())))}
+function diffCard(){if(!S.diff)return null;const b=S.diff;
+ return h('div.card',{id:'diff'},h('h4','config.rs',h('span.grow'),b==='yes'?h('span.ok.sm',T('✓ 已接受','✓ Accepted')):b==='no'?h('span.warn.sm',T('已拒絕，檔案沒有變更','Rejected, file unchanged')):null),h('div.diff',{style:'margin:9px 0'},b!=='yes'?h('div'+(b==='ask'?'.del':''),(b==='ask'?'- ':'  ')+'let text = fs::read_to_string(path).unwrap();'):null,b!=='no'?h('div'+(b==='ask'?'.add':''),(b==='ask'?'+ ':'  ')+'let text = fs::read_to_string(path).unwrap_or_default();'):null),
+ h('div.row',b==='ask'?[h('button.pri',{onclick:()=>{S.diff='yes';frame();did(3)}},T('接受','Accept')),h('button.out',{onclick:()=>{S.diff='no';frame();did(3)}},T('拒絕','Reject')),h('span.sm.dim',T('沒有你的同意，不會改動檔案。','Nothing is changed without your approval.'))]:h('button.out',{onclick:()=>{S.diff='ask';frame()}},T('復原','Undo'))))}
+async function ask(){
+ const n=++S.run,m=models()[S.model],txt=T('檔案不存在時，unwrap() 會讓程式中止。改用 unwrap_or_default()，就會以空白設定繼續執行。這是建議的修改：','When the file is missing, unwrap() stops the program. unwrap_or_default() carries on with empty settings. Suggested change:');spot(null);S.busy=true;S.pause=false;S.diff=null;S.said='';frame();
+ const parts=EN?txt.split(/(?<= )/):[...txt];
+ for(let i=0;i<parts.length;i++){if(S.run!==n||!$('out')){S.busy=false;return}
+  if(S.pause){await wait(1300);S.pause=false;const u=$('hum');if(u)u.textContent=''}
+  S.said+=parts[i];const o=$('out');if(o)o.textContent=S.said;const r=Math.min(1,i/9);L.ram=m.ram*r;L.vram=m.vram*r;L.tps=m.tps*r+Math.sin(i)*3*r;L.h.push(L.tps);if(L.h.length>60)L.h.shift();if(i%3===0)$('mon')?.replaceWith(monitor());await wait(EN?60:34)}
+ S.busy=false;L.tps=0;S.diff='ask';frame();if(!S.done[3]){$('diff')?.scrollIntoView({block:'nearest'});spot('#diff .pri',T('你決定：接受或拒絕','Your call: accept or reject'))}}
+
+/* ---- step 5 ---- */
+const PACKS={media:{n:T('影音工作室','Media studio'),d:T('圖片、影片、音樂，成品可接續下一步','Pictures, videos and music that lead to a next step'),f:media},eng:{n:T('軟體串接','Connected programs'),d:T('AI 操作已安裝的工程、文書與遊戲軟體','AI works with the engineering, office and game programs you have'),f:progs},plus:{n:'Ai Plus',d:T('工作流畫布、程式碼架構分析','Workflow canvas and code architecture'),f:plus},local:{n:T('本機模型','Local models'),d:T('在自己的電腦跑更大的模型','Run bigger models on your own PC'),f:engines},ssh:{n:T('AlphaZet 遠端主機','AlphaZet Remote Hosts'),d:T('連線主機、傳檔、轉送連接埠','Connect, transfer files, forward ports'),f:hosts},cli:{n:T('AI CLI 兼容整合','AI CLI Pack'),d:T('AI 指令列工具，一頁管理','AI command-line tools on one page'),f:clis}};
+function packPage(){const only=DEMO&&PACKS[DEMO]&&DEMO;if(only){S.packs[only]=100;S.pack=only}
+ return h('div.page',only?null:h('div.row',h('h3',T('官方延伸套件','Official packs'))),only?null:h('div.packs',Object.entries(PACKS).map(([k,p])=>{const v=S.packs[k];return h('div.card'+(S.pack===k?'.on':''),h('h4',p.n),h('p.sm.dim',p.d),h('div.prog',{style:v>0&&v<100?'':'visibility:hidden'},h('i',{style:`width:${v||0}%`})),h('div.do',v===100?[h('button.pri.sm',{onclick:()=>{S.pack=k;frame()}},T('試用','Try it')),h('button.sm',{onclick:()=>{delete S.packs[k];if(S.pack===k)S.pack=null;frame()}},T('移除','Remove'))]:h('button.out.sm',{disabled:v>0,onclick:()=>install(k)},v>0?T('安裝中…','Installing…'):T('安裝','Install'))))})),
+ S.pack?h('div.pv',PACKS[S.pack].f()):null,only==='local'?localPage():null)}
+async function install(k){const n=S.run;spot(null);for(let p=12;p<100;p+=22){S.packs[k]=p;redraw(n,'packs');await wait(120)}S.packs[k]=100;S.pack=k;redraw(n,'packs');did(4);$('view').querySelector('.pv')?.scrollIntoView({block:'nearest',behavior:'smooth'})}
+let W=null;const wf=()=>W||(W={n:[['plan',T('規劃','Plan'),20,80],['code',T('寫程式','Write code'),170,25],['test',T('測試','Test'),170,140],['review',T('審查','Review'),330,80]].map(([id,l,x,y])=>({id,l,x,y,s:''})),e:[['plan','code'],['plan','test'],['code','review'],['test','review']]});
+const mer=()=>'graph LR\n'+wf().n.map(n=>`  ${n.id}[${n.l}]`).join('\n')+'\n'+wf().e.map(e=>`  ${e[0]} --> ${e[1]}`).join('\n');
+function plus(){
+ const f=h('div.flow'),ta=h('textarea',{rows:9,spellcheck:'false','aria-label':'Mermaid'}),err=h('span.sm.warn');ta.value=mer();
+ const lines=()=>{f.querySelector('svg')?.remove();const NS='http://www.w3.org/2000/svg',s=document.createElementNS(NS,'svg');for(const[a,b]of wf().e){const p=f.querySelector(`[data-n="${a}"]`),q=f.querySelector(`[data-n="${b}"]`);if(!p||!q)continue;const x1=p.offsetLeft+p.offsetWidth,y1=p.offsetTop+p.offsetHeight/2,x2=q.offsetLeft,y2=q.offsetTop+q.offsetHeight/2,l=document.createElementNS(NS,'path');l.setAttribute('d',`M${x1} ${y1}C${x1+45} ${y1} ${x2-45} ${y2} ${x2} ${y2}`);l.setAttribute('fill','none');l.setAttribute('stroke','#a4b3c2');l.setAttribute('stroke-width','1.6');s.append(l)}f.prepend(s)};
+ const draw=()=>{f.textContent='';for(const n of wf().n){const e=h('div.node'+(n.s?'.'+n.s:''),{'data-n':n.id,style:`left:${n.x}px;top:${n.y}px`},n.l);e.onpointerdown=v=>{e.setPointerCapture(v.pointerId);const dx=v.clientX-n.x,dy=v.clientY-n.y;e.onpointermove=m=>{n.x=Math.max(0,Math.min(f.clientWidth-e.offsetWidth,m.clientX-dx));n.y=Math.max(0,Math.min(f.clientHeight-e.offsetHeight,m.clientY-dy));e.style.left=n.x+'px';e.style.top=n.y+'px';lines()};e.onpointerup=()=>e.onpointermove=null};f.append(e)}lines()};
+ ta.oninput=()=>{const ns=new Map(),es=[];for(const l of ta.value.split('\n').slice(1)){let m;if(m=l.match(/^\s*(\w+)\s*-->\s*(\w+)\s*$/))es.push([m[1],m[2]]);else if(m=l.match(/^\s*(\w+)\[([^\]]+)\]\s*$/))ns.set(m[1],m[2]);else if(l.trim()){err.textContent=T('這一行還不完整：','This line is not complete: ')+l.trim();return}}err.textContent='';for(const e of es)for(const x of e)if(!ns.has(x))ns.set(x,x);const old=wf();W={e:es,n:[...ns].map(([id,l],i)=>{const o=old.n.find(n=>n.id===id);return{id,l,x:o?o.x:40+i*70%300,y:o?o.y:30+i*47%150,s:''}})};draw()};
+ const run=async()=>{const w=wf();w.n.forEach(n=>n.s='');const done=new Set();while(f.isConnected&&done.size<w.n.length&&w===wf()){const r=w.n.filter(n=>!done.has(n.id)&&w.e.filter(e=>e[1]===n.id).every(e=>done.has(e[0])));if(!r.length)break;r.forEach(n=>n.s='run');draw();await wait(700);r.forEach(n=>{n.s='done';done.add(n.id)});draw()}};
+ requestAnimationFrame(draw);const im=h('div');impact(im,'load');
+ return h('div',h('div.row',{style:'margin-bottom:8px'},h('b',T('工作流','Workflow')),h('span.dim.sm',T('拖動節點，或直接改右邊的 Mermaid 文字','Drag nodes, or edit the Mermaid text')),h('span.grow'),h('button.pri.sm',{onclick:run},T('執行','Run'))),h('div.two',f,h('div',ta,err)),
+ h('div.row',{style:'margin:16px 0 8px'},h('b',T('影響範圍','Impact')),h('span.dim.sm',T('點一個函式，看改了它會影響誰','Click a function to see what a change affects'))),im)}
+const CALLS=[['main','load'],['main','render'],['load','parse'],['render','theme'],['save','parse'],['settings_page','save'],['settings_page','theme']];
+function impact(box,sel){const all=[...new Set(CALLS.flat())],hit=new Set([sel]);for(let g=true;g;){g=false;for(const[a,b]of CALLS)if(hit.has(b)&&!hit.has(a)){hit.add(a);g=true}}
+ box.replaceChildren(h('div.row',all.map(n=>h('button.out.sm',{'aria-pressed':String(n===sel),style:n===sel?'background:var(--acc);color:var(--on)':hit.has(n)?'border-color:var(--bad);color:var(--bad)':'',onclick:()=>impact(box,n)},n+'()'))),h('p.sm.dim',{style:'margin-top:7px'},hit.size>1?T(`改動 ${sel}() 可能影響 ${hit.size-1} 個函式：`,`Changing ${sel}() may affect ${hit.size-1} functions: `)+[...hit].slice(1).join(T('、',', ')):T('沒有其他函式會受影響。','No other function is affected.')))}
+let eng=0;function engines(){const E=[['Strata',T('常用的部分留在顯示記憶體，其餘從記憶體與 SSD 讀取，讓放不下的 MoE 模型也能跑。','Keeps the most used experts in VRAM and streams the rest from RAM and SSD, so MoE models larger than VRAM can run.'),[62,28,10]],['llama.cpp',T('以 CUDA 執行 GGUF 模型，可自行決定多少層放在顯示卡。','Runs GGUF models with CUDA; you choose how many layers go on the GPU.'),[80,20,0]]],x=E[eng],nm=['VRAM','RAM','SSD'],co=['var(--acc)','#8d9aa7','#6b7680'];
+ return h('div',h('div.row',h('div.seg',E.map((e,i)=>h('button',{'aria-pressed':String(i===eng),onclick:()=>{eng=i;S.run++;L={ram:0,vram:0,tps:0,h:[]};frame()}},e[0])))),h('p',{style:'margin:11px 0'},x[1]),h('div',{style:'display:flex;height:34px;border-radius:7px;overflow:hidden'},x[2].map((p,i)=>p?h('div',{style:`flex:${p};background:${co[i]};display:grid;place-items:center;font-size:12px;color:${i?'var(--fg)':'var(--on)'}`},`${nm[i]} ${p}%`):null)),h('p.sm.dim',{style:'margin-top:8px'},T('模型放置位置示意','Where the model is placed (illustration)')))}
+let made='pic';function media(){const N=[['pic',T('圖片','Picture'),T('文字描述生成圖片，可重繪局部與放大。','A description becomes a picture; repaint parts or enlarge it.')],['film',T('影片','Video'),T('以圖片為首格，接續成影片。','The picture becomes the first frame of a video.')],['box',T('3D 模型','3D model'),T('由 Blender 等已安裝的軟體建模。','Built with Blender or another program you have.')],['game',T('遊戲素材','Game asset'),T('整理精細度與貼圖座標，供遊戲引擎使用。','Levels of detail and texture coordinates for a game engine.')]],x=N.find(n=>n[0]===made);
+ return h('div',h('div.row',{style:'margin-bottom:10px'},h('b',T('下一步','Next step')),h('div.seg',N.map(n=>h('button',{'aria-pressed':String(n[0]===made),onclick:()=>{made=n[0];frame()}},n[1]))),h('span.grow')),h('div.two',h('div.scene.'+made,h('i.sun'),h('i.sea'),h('i.boat'),h('i.cube',h('i'),h('i'),h('i'))),h('div',h('p',x[2]),h('p.sm.dim',T('每一步都先顯示內容，由您確認後送出。','Every step shows its request first; you send it.')))))}
+let job=0;function progs(){const J=[[T('畫外徑 60 mm、六孔的法蘭','Draw a flange, 60 mm, six holes'),'FreeCAD',T('flange.step　體積 27,540 mm³','flange.step　volume 27,540 mm³')],[T('分析 RC 低通濾波器的頻率響應','Frequency response of an RC low-pass'),'LTspice',T('-3 dB 頻率 1.59 kHz','-3 dB at 1.59 kHz')],[T('製作含目錄與表格的報告','A report with contents and a table'),'Word',T('report.docx　共 6 頁','report.docx　6 pages')],[T('建立可執行的平台遊戲雛形','The start of a platform game'),'Godot',T('場景檢查通過','Scene checked')]],x=J[job],go=async()=>{const n=S.run;S.job=1;frame();await wait(900);S.job=2;redraw(n,'packs')};
+ return h('div',h('div.row',h('select.grow',{'aria-label':T('需求','Request'),onchange:e=>{job=e.target.selectedIndex;S.job=0;S.run++;frame()}},J.map((j,i)=>h('option',{selected:i===job},j[0]))),h('button.pri',{disabled:S.job===1,onclick:go},T('執行','Run'))),h('div.grid',{style:'margin-top:12px'},[[T('撰寫腳本','Write the script'),'AI'],[T('執行程式','Run the program'),x[1]],[T('檢查結果','Check the result'),x[2]]].map((k,i)=>h('div.card',{style:S.job===2||i===0&&S.job===1?'border-color:var(--ok)':''},h('h4',k[0]),h('p.sm.dim',i<2||S.job===2?k[1]:'—')))),h('p.sm.dim',{style:'margin-top:11px'},T('只呼叫您已安裝的程式；發生錯誤時交回 AI 修正。','Only programs you installed are used; errors go back to the AI.')))}
+let hs=[0,0,0];function hosts(){const H=[['gpu-server','Ubuntu 24.04','CPU 12%　RAM 38%　GPU 0%'],['web-01','Debian 12',T('磁碟 61%　已開機 42 天','Disk 61%　Up 42 days')],['nas','Alpine',T('磁碟 74%　已開機 9 天','Disk 74%　Up 9 days')]];
+ return h('div.hosts',h('div.grid',H.map((x,i)=>h('div.card.glass',h('h4',h('span.dot',{style:hs[i]===2?'':'background:#969ca3'}),x[0]),h('p.sm',{style:'color:#ccd2d8'},hs[i]===2?x[2]:x[1]),h('div.row',{style:'margin-top:9px'},hs[i]===2?[h('button.sm.out',{style:'border-color:#ffffff40',onclick:()=>{hs[i]=0;frame()}},T('中斷連線','Disconnect'))]:h('button.pri.sm',{disabled:hs[i]===1,onclick:async()=>{const n=S.run;hs[i]=1;frame();await wait(600);hs[i]=2;redraw(n,'packs')}},hs[i]===1?T('連線中…','Connecting…'):T('連線','Connect')))))),h('p.sm',{style:'margin-top:11px;color:#ccd2d8'},T('內建 Rust SSH 引擎，遠端不需安裝任何程式。','Built-in Rust SSH engine; nothing is installed on the host.')))}
+function clis(){return h('div',h('div.grid',['Claude Code','Codex','Antigravity','Kimi Code','DeepSeek'].map((n,i)=>h('div.card',h('h4',h('span.dot'),n),h('p.sm.dim',['claude','codex','agy','kimi','deepseek'][i]+'　'+T('已安裝','Installed')),h('div.row.sm.ok',{style:'margin-top:6px'},T('已是最新版本','Up to date'))))),h('p.sm.dim',{style:'margin-top:11px'},T('只啟動你自行安裝的官方程式。各產品名稱為其擁有者的商標，本套件與這些公司沒有隸屬關係。','Only launches the official programs you installed. Product names are trademarks of their owners; this pack is not affiliated with them.')))}
+
+/* ---- end ---- */
+function leave(c){if(window.ipc)tell({cmd:c});else $('end').hidden=true}
+const CMD={folder:()=>{if(window.ipc)tell({cmd:'openFolder'})},models:()=>tell({cmd:'models'}),packs:()=>tell({cmd:'extensions'})};
+function end(){spot(null);const e=$('end');e.hidden=false;
+ const act=window.ipc?[h('button.pri',{onclick:CMD.folder},T('開啟資料夾','Open a folder')),h('button.out',{onclick:CMD.models},T('設定模型','Set up a model')),h('button.out',{onclick:CMD.packs},T('看延伸套件','Browse packs')),h('button',{onclick:()=>leave('close')},T('自由探索','Explore on your own'))]
+  :APP?[h('p',T('關閉這個分頁，回到 AlphaZet 就能開始。','Close this tab and go back to AlphaZet to start.'))]
+  :[h('a',{href:'AlphaZet-Setup.exe',download:true,style:'text-decoration:none;border-radius:7px;padding:8px 18px;background:var(--acc);color:var(--on);font-weight:600'},T('下載 Windows 安裝檔（Setup.exe）','Download for Windows (Setup.exe)')),h('button.out',{onclick:()=>e.hidden=true},T('自由探索','Explore on your own'))];
+ e.replaceChildren(h('div',h('h2',T('準備好開始了嗎？','Ready to start?')),h('p.dim',T('之後想再看一次，在「說明」選單的「開始使用導覽」。','You can open this tour again from the Help menu.')),h('ul',h('li',h('b',T('輕量：純編輯器閒置約 80 MB 記憶體','Light: about 80 MB of memory when idle')),h('span.dim',T('以 Rust 撰寫、由顯示卡繪製，不是網頁外殼','Written in Rust and drawn by the GPU, not a web page in a window'))),h('li',h('b',T('安靜：閒置時 0 個背景連線','Quiet: no background connections when idle')),h('span.dim',T('功能在你打開時才啟動','Features start only when you open them'))),h('li',h('b',T('安全：資料留在本機','Private: your data stays on this PC')),h('span.dim',T('金鑰存放在 Windows 認證管理員，受 DPAPI 保護','Keys are kept in Windows Credential Manager, protected by DPAPI')))),h('div.row',act)))}
+addEventListener('keydown',e=>{if(e.target.closest('input,select,textarea'))return;if(e.key==='Escape'){if(S.held){S.held=null;frame()}else if(!$('end').hidden)$('end').hidden=true;else if(!DEMO)skip()}else if(DEMO)return;else if(e.key==='Enter'&&!e.target.closest('button')&&$('end').hidden)next();else if(e.key==='ArrowRight'&&S.step<4)go(S.step+1);else if(e.key==='ArrowLeft'&&S.step)go(S.step-1);else if(e.ctrlKey&&e.altKey&&e.key.toLowerCase()==='m'){S.mode=S.mode==='chat'?'ide':'chat';S.scene='work';frame();if(S.mode==='ide')did(0)}});
+S=fresh();if(DEMO){S.mode=DEMO==='main'?'chat':'ide';S.scene=PACKS[DEMO]?'packs':DEMO==='agents'?'agents':DEMO==='chat'?'local':'work';frame()}else go(Math.min(4,Math.max(0,+Q.get('step')||0)));
+</script></body></html>

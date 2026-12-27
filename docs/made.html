@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>排序演算法視覺化</title>
+  <style>
+    :root {
+      --bg: #1b1b1b;
+      --surface: #232528;
+      --surface-alt: #2b2e33;
+      --border: #3a3f46;
+      --text: #e6eaee;
+      --text-muted: #9aa4af;
+      --accent: #a4b3c2;
+      --accent-dim: #5d6a78;
+      --accent-bright: #d4dde6;
+      --bar-compare: #f0f3f6;
+      --bar-swap: #7d8f9f;
+      --bar-swap-border: #ffffff;
+      --bar-pivot: #c6d4e1;
+      --bar-sorted: #8ea2b5;
+      --bar-done: #b8c8d8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+    }
+
+    header {
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0 0 4px;
+      font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+      font-weight: 600;
+      color: var(--accent-bright);
+      letter-spacing: 0.02em;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .panel {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    button {
+      appearance: none;
+      background-color: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 14px;
+      min-height: 40px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    button:hover:not(:disabled) {
+      border-color: var(--accent);
+      background-color: #32363c;
+    }
+
+    button:focus-visible {
+      outline: 2px solid var(--accent-bright);
+      outline-offset: 2px;
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    button.active,
+    button.active:hover:not(:disabled) {
+      background-color: var(--accent);
+      color: #141619;
+      border-color: var(--accent-bright);
+      font-weight: 600;
+    }
+
+    button.primary {
+      background-color: #33404d;
+      border-color: var(--accent);
+      color: var(--accent-bright);
+      font-weight: 600;
+    }
+
+    button.primary:hover:not(:disabled) {
+      background-color: #3f4f5f;
+    }
+
+    .speed-control {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 40px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+    }
+
+    .speed-control label {
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 140px;
+      height: 6px;
+      background: var(--border);
+      border-radius: 3px;
+      cursor: pointer;
+    }
+
+    input[type="range"]:focus-visible {
+      outline: 2px solid var(--accent-bright);
+      outline-offset: 6px;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--accent-bright);
+      cursor: pointer;
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--accent-bright);
+      cursor: pointer;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .stat-card {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 12px;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .stat-value {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--accent-bright);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .status-text {
+      margin: 0;
+      padding: 8px 12px;
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 4px;
+      font-size: 0.92rem;
+      color: var(--text);
+      min-height: 62px;
+      display: flex;
+      align-items: center;
+    }
+
+    .chart-wrapper {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 10px 10px;
+      overflow: hidden;
+    }
+
+    .bars {
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: clamp(2px, 0.5vw, 6px);
+      height: clamp(200px, 42vw, 320px);
+      width: 100%;
+    }
+
+    .bar-slot {
+      flex: 1 1 0;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .bar-track {
+      flex: 1 1 0;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .bar {
+      width: 100%;
+      background-color: var(--accent-dim);
+      border: 1px solid transparent;
+      border-radius: 3px 3px 0 0;
+      transition: height 0.12s ease, background-color 0.12s ease, border-color 0.12s ease;
+    }
+
+    .bar.sorted {
+      background-color: var(--bar-sorted);
+    }
+
+    .bar.pivot {
+      background-color: var(--bar-pivot);
+      border-color: var(--accent-bright);
+      box-shadow: inset 0 0 0 2px #1b1b1b;
+    }
+
+    .bar.compare {
+      background-color: var(--bar-compare);
+      border-color: #ffffff;
+    }
+
+    .bar.swap {
+      background-color: var(--bar-swap);
+      border: 2px dashed var(--bar-swap-border);
+    }
+
+    .bar.done {
+      background-color: var(--bar-done);
+      border-color: var(--accent-bright);
+    }
+
+    .bar-value {
+      font-size: clamp(0.55rem, 1.3vw, 0.72rem);
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 4px;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      user-select: none;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      display: inline-block;
+      border: 1px solid transparent;
+    }
+
+    .swatch.default { background-color: var(--accent-dim); }
+    .swatch.compare { background-color: var(--bar-compare); border-color: #ffffff; }
+    .swatch.swap { background-color: var(--bar-swap); border: 2px dashed var(--bar-swap-border); }
+    .swatch.pivot { background-color: var(--bar-pivot); border-color: var(--accent-bright); box-shadow: inset 0 0 0 2px #1b1b1b; }
+    .swatch.sorted { background-color: var(--bar-sorted); }
+
+    h2 {
+      margin: 0 0 10px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--accent-bright);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--accent-bright);
+      background-color: var(--bg);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    @media (max-width: 640px) {
+      table, tbody, tr, td {
+        display: block;
+      }
+
+      thead {
+        display: none;
+      }
+
+      tr {
+        border-bottom: 1px solid var(--border);
+        padding: 8px 0;
+      }
+
+      tr:last-child {
+        border-bottom: none;
+      }
+
+      td {
+        border-bottom: none;
+        padding: 3px 0;
+      }
+
+      td::before {
+        content: attr(data-label) "：";
+        color: var(--accent);
+        font-weight: 600;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 12px 10px 28px;
+      }
+
+      .bar-value {
+        display: none;
+      }
+
+      .chart-wrapper {
+        padding: 12px 6px;
+      }
+
+      input[type="range"] {
+        width: 120px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>排序演算法視覺化</h1>
+      <p class="subtitle">比較泡沫排序、插入排序與快速排序（Lomuto 分割）在 24 根長條上的執行步驟與差異。</p>
+    </header>
+
+    <section class="panel" aria-label="演算法與播放控制">
+      <div class="controls-row" style="margin-bottom: 10px;">
+        <div class="btn-group" role="group" aria-label="選擇演算法">
+          <button type="button" class="algo-btn active" data-algo="bubble" aria-pressed="true">泡沫排序</button>
+          <button type="button" class="algo-btn" data-algo="insertion" aria-pressed="false">插入排序</button>
+          <button type="button" class="algo-btn" data-algo="quick" aria-pressed="false">快速排序</button>
+        </div>
+
+        <div class="speed-control">
+          <label for="speedRange">每步間隔（越小越快）</label>
+          <input type="range" id="speedRange" min="50" max="1000" step="10" value="300">
+          <span id="speedValue">300 毫秒</span>
+        </div>
+      </div>
+
+      <div class="controls-row">
+        <div class="btn-group" role="group" aria-label="播放控制">
+          <button type="button" id="playPauseBtn" class="primary">播放</button>
+          <button type="button" id="stepBtn">單步前進</button>
+          <button type="button" id="shuffleBtn">重新洗牌</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="統計與狀態">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">比較次數</div>
+          <div class="stat-value" id="compareCount">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">交換次數</div>
+          <div class="stat-value" id="swapCount">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">目前進度</div>
+          <div class="stat-value" id="stepProgress">第 0 / 0 步</div>
+        </div>
+      </div>
+      <p class="status-text" id="statusText" aria-live="polite">準備就緒，請按「播放」或「單步前進」開始觀察。</p>
+    </section>
+
+    <section class="panel" aria-label="長條視覺化圖表">
+      <div class="chart-wrapper">
+        <div class="bars" id="barsContainer"></div>
+      </div>
+      <div class="legend" aria-label="圖例">
+        <span class="legend-item"><span class="swatch default"></span>未排序</span>
+        <span class="legend-item"><span class="swatch compare"></span>比較中</span>
+        <span class="legend-item"><span class="swatch swap"></span>交換中</span>
+        <span class="legend-item"><span class="swatch pivot"></span>基準（快速排序）</span>
+        <span class="legend-item"><span class="swatch sorted"></span>已排序或已定位</span>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="演算法差異比較">
+      <h2>三種演算法差異說明</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>演算法</th>
+              <th>核心作法</th>
+              <th>交換方式</th>
+              <th>視覺觀察重點</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="演算法">泡沫排序</td>
+              <td data-label="核心作法">每一輪從左到右比較相鄰元素，左邊較大就交換，讓最大值移到未排序區的最右端。</td>
+              <td data-label="交換方式">僅相鄰交換</td>
+              <td data-label="觀察重點">每輪結束後，右側已定位的長條會多一根。</td>
+            </tr>
+            <tr>
+              <td data-label="演算法">插入排序</td>
+              <td data-label="核心作法">從索引 1 開始，將目前元素逐步向左移，直到左邊的值不比它大。</td>
+              <td data-label="交換方式">僅相鄰交換</td>
+              <td data-label="觀察重點">左側已排序區段逐步擴大，但之後仍可能有元素插入其中。</td>
+            </tr>
+            <tr>
+              <td data-label="演算法">快速排序（Lomuto）</td>
+              <td data-label="核心作法">以區間最右元素為基準，將小於基準的值移到左側，再把基準放到分割點，接著遞迴處理左右子區間。</td>
+              <td data-label="交換方式">可交換任意兩個位置</td>
+              <td data-label="觀察重點">留意基準位置；基準歸位時可能出現長距離交換。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const ARRAY_SIZE = 24;
+
+      const algoButtons = Array.from(document.querySelectorAll(".algo-btn"));
+      const playPauseBtn = document.getElementById("playPauseBtn");
+      const stepBtn = document.getElementById("stepBtn");
+      const shuffleBtn = document.getElementById("shuffleBtn");
+      const speedRange = document.getElementById("speedRange");
+      const speedValue = document.getElementById("speedValue");
+      const compareCountEl = document.getElementById("compareCount");
+      const swapCountEl = document.getElementById("swapCount");
+      const stepProgressEl = document.getElementById("stepProgress");
+      const statusTextEl = document.getElementById("statusText");
+      const barsContainer = document.getElementById("barsContainer");
+
+      let baseArray = [];
+      let currentArray = [];
+      let currentAlgo = "bubble";
+      let steps = [];
+      let stepMeta = [];
+      let stepIndex = 0;
+      let compareCount = 0;
+      let swapCount = 0;
+      let timerId = null;
+      let isPlaying = false;
+      let delayMs = Number(speedRange.value);
+
+      let highlightCompare = [];
+      let highlightSwap = [];
+      let highlightPivot = -1;
+      let sortedSet = new Set();
+      let isDone = false;
+
+      function isSorted(arr) {
+        for (let i = 1; i < arr.length; i++) {
+          if (arr[i - 1] > arr[i]) {
+            return false;
+          }
+        }
+        return true;
+      }
+
+      function swapItems(arr, i, j) {
+        const tmp = arr[i];
+        arr[i] = arr[j];
+        arr[j] = tmp;
+      }
+
+      function createShuffledArray(size) {
+        const arr = [];
+        for (let i = 1; i <= size; i++) {
+          arr.push(i);
+        }
+        do {
+          for (let i = arr.length - 1; i > 0; i--) {
+            swapItems(arr, i, Math.floor(Math.random() * (i + 1)));
+          }
+        } while (isSorted(arr));
+        return arr;
+      }
+
+      function buildBubbleSteps(source) {
+        const a = source.slice();
+        const list = [];
+        const meta = [];
+        const n = a.length;
+        const finalized = new Set();
+
+        for (let i = 0; i < n - 1; i++) {
+          for (let j = 0; j < n - 1 - i; j++) {
+            list.push(["compare", j, j + 1]);
+            meta.push({
+              pivot: -1,
+              sorted: new Set(finalized),
+              desc: "比較索引 " + j + "（" + a[j] + "）與 " + (j + 1) + "（" + a[j + 1] + "）"
+            });
+            if (a[j] > a[j + 1]) {
+              swapItems(a, j, j + 1);
+              list.push(["swap", j, j + 1]);
+              meta.push({
+                pivot: -1,
+                sorted: new Set(finalized),
+                desc: "交換索引 " + j + " 與 " + (j + 1) + " 的長條"
+              });
+            }
+          }
+          finalized.add(n - 1 - i);
+        }
+
+        return { list, meta };
+      }
+
+      function buildInsertionSteps(source) {
+        const a = source.slice();
+        const list = [];
+        const meta = [];
+        const n = a.length;
+
+        // 索引 0 到 limit 之中，除了正在插入的元素以外，彼此皆已排序
+        function makeSortedSet(limit, moving) {
+          const s = new Set();
+          for (let k = 0; k <= limit; k++) {
+            if (k !== moving) {
+              s.add(k);
+            }
+          }
+          return s;
+        }
+
+        for (let i = 1; i < n; i++) {
+          let j = i;
+          while (j > 0) {
+            list.push(["compare", j - 1, j]);
+            meta.push({
+              pivot: -1,
+              sorted: makeSortedSet(i, j),
+              desc: "比較索引 " + (j - 1) + "（" + a[j - 1] + "）與 " + j + "（" + a[j] + "）"
+            });
+            if (a[j - 1] > a[j]) {
+              swapItems(a, j - 1, j);
+              list.push(["swap", j - 1, j]);
+              meta.push({
+                pivot: -1,
+                sorted: makeSortedSet(i, j - 1),
+                desc: "交換索引 " + (j - 1) + " 與 " + j + "，將較小值向左移動"
+              });
+              j--;
+            } else {
+              break;
+            }
+          }
+        }
+
+        return { list, meta };
+      }
+
+      function buildQuickSteps(source) {
+        const a = source.slice();
+        const list = [];
+        const meta = [];
+        const finalized = new Set();
+
+        function quickSort(lo, hi) {
+          if (lo > hi) {
+            return;
+          }
+          if (lo === hi) {
+            finalized.add(lo);
+            return;
+          }
+
+          const pivotVal = a[hi];
+          let i = lo - 1;
+
+          for (let j = lo; j < hi; j++) {
+            list.push(["compare", j, hi]);
+            meta.push({
+              pivot: hi,
+              sorted: new Set(finalized),
+              desc: "比較索引 " + j + "（" + a[j] + "）與基準索引 " + hi + "（" + pivotVal + "）"
+            });
+            if (a[j] < pivotVal) {
+              i++;
+              if (i !== j) {
+                swapItems(a, i, j);
+                list.push(["swap", i, j]);
+                meta.push({
+                  pivot: hi,
+                  sorted: new Set(finalized),
+                  desc: "交換索引 " + i + " 與 " + j + "，將小於基準 " + pivotVal + " 的元素移至左側"
+                });
+              }
+            }
+          }
+
+          const pivotDest = i + 1;
+          finalized.add(pivotDest);
+          // 基準已在分割點時不產生交換步驟
+          if (pivotDest !== hi) {
+            swapItems(a, pivotDest, hi);
+            list.push(["swap", pivotDest, hi]);
+            meta.push({
+              pivot: pivotDest,
+              sorted: new Set(finalized),
+              desc: "交換索引 " + pivotDest + " 與 " + hi + "，基準 " + pivotVal + " 歸位"
+            });
+          }
+
+          quickSort(lo, pivotDest - 1);
+          quickSort(pivotDest + 1, hi);
+        }
+
+        quickSort(0, a.length - 1);
+        return { list, meta };
+      }
+
+      function generateSteps(algo, source) {
+        if (algo === "bubble") {
+          return buildBubbleSteps(source);
+        }
+        if (algo === "insertion") {
+          return buildInsertionSteps(source);
+        }
+        return buildQuickSteps(source);
+      }
+
+      function initBars() {
+        barsContainer.innerHTML = "";
+        for (let i = 0; i < ARRAY_SIZE; i++) {
+          const slot = document.createElement("div");
+          slot.className = "bar-slot";
+
+          const track = document.createElement("div");
+          track.className = "bar-track";
+
+          const bar = document.createElement("div");
+          bar.className = "bar";
+          bar.setAttribute("role", "img");
+
+          const label = document.createElement("span");
+          label.className = "bar-value";
+
+          track.appendChild(bar);
+          slot.appendChild(track);
+          slot.appendChild(label);
+          barsContainer.appendChild(slot);
+        }
+      }
+
+      function renderBars() {
+        const slots = barsContainer.children;
+        for (let i = 0; i < currentArray.length; i++) {
+          const val = currentArray[i];
+          const slot = slots[i];
+          const bar = slot.firstElementChild.firstElementChild;
+          const label = slot.lastElementChild;
+
+          bar.style.height = ((val / ARRAY_SIZE) * 100).toFixed(2) + "%";
+          bar.className = "bar";
+
+          if (isDone) {
+            bar.classList.add("done");
+          } else {
+            if (sortedSet.has(i)) {
+              bar.classList.add("sorted");
+            }
+            if (i === highlightPivot) {
+              bar.classList.add("pivot");
+            }
+            if (highlightCompare.indexOf(i) !== -1) {
+              bar.classList.add("compare");
+            }
+            if (highlightSwap.indexOf(i) !== -1) {
+              bar.classList.add("swap");
+            }
+          }
+
+          label.textContent = String(val);
+          bar.setAttribute("aria-label", "索引 " + i + "，數值 " + val);
+        }
+      }
+
+      function updateStats() {
+        compareCountEl.textContent = String(compareCount);
+        swapCountEl.textContent = String(swapCount);
+        stepProgressEl.textContent = "第 " + stepIndex + " / " + steps.length + " 步";
+        stepBtn.disabled = isDone;
+        playPauseBtn.disabled = isDone;
+        playPauseBtn.textContent = isPlaying ? "暫停" : "播放";
+      }
+
+      function stopPlayback() {
+        if (timerId !== null) {
+          clearTimeout(timerId);
+          timerId = null;
+        }
+        isPlaying = false;
+      }
+
+      function resetToBase() {
+        stopPlayback();
+        currentArray = baseArray.slice();
+        const generated = generateSteps(currentAlgo, baseArray);
+        steps = generated.list;
+        stepMeta = generated.meta;
+        stepIndex = 0;
+        compareCount = 0;
+        swapCount = 0;
+        highlightCompare = [];
+        highlightSwap = [];
+        highlightPivot = -1;
+        sortedSet = new Set();
+        isDone = false;
+
+        statusTextEl.textContent = "準備就緒，請按「播放」或「單步前進」開始觀察。";
+        renderBars();
+        updateStats();
+      }
+
+      function executeNextStep() {
+        if (stepIndex >= steps.length) {
+          return false;
+        }
+
+        const step = steps[stepIndex];
+        const info = stepMeta[stepIndex];
+        const type = step[0];
+        const i = step[1];
+        const j = step[2];
+
+        highlightCompare = [];
+        highlightSwap = [];
+        highlightPivot = info.pivot;
+        sortedSet = info.sorted;
+
+        if (type === "compare") {
+          highlightCompare = [i, j];
+          compareCount++;
+        } else {
+          swapItems(currentArray, i, j);
+          highlightSwap = [i, j];
+          swapCount++;
+        }
+
+        stepIndex++;
+        statusTextEl.textContent = info.desc;
+
+        if (stepIndex >= steps.length) {
+          isDone = true;
+          stopPlayback();
+          statusTextEl.textContent = "排序完成，共比較 " + compareCount + " 次、交換 " + swapCount + " 次。";
+        }
+
+        renderBars();
+        updateStats();
+        return !isDone;
+      }
+
+      function scheduleNext() {
+        if (!isPlaying) {
+          return;
+        }
+        timerId = setTimeout(function () {
+          timerId = null;
+          if (executeNextStep()) {
+            scheduleNext();
+          }
+        }, delayMs);
+      }
+
+      function togglePlayPause() {
+        if (isDone) {
+          return;
+        }
+        if (isPlaying) {
+          stopPlayback();
+          updateStats();
+        } else {
+          isPlaying = true;
+          updateStats();
+          scheduleNext();
+        }
+      }
+
+      algoButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const chosen = btn.dataset.algo;
+          if (chosen === currentAlgo) {
+            return;
+          }
+          currentAlgo = chosen;
+          algoButtons.forEach(function (b) {
+            const active = b.dataset.algo === currentAlgo;
+            b.classList.toggle("active", active);
+            b.setAttribute("aria-pressed", active ? "true" : "false");
+          });
+          // 沿用同一組起始資料，方便比較三種演算法
+          resetToBase();
+        });
+      });
+
+      playPauseBtn.addEventListener("click", togglePlayPause);
+
+      stepBtn.addEventListener("click", function () {
+        stopPlayback();
+        executeNextStep();
+      });
+
+      shuffleBtn.addEventListener("click", function () {
+        baseArray = createShuffledArray(ARRAY_SIZE);
+        resetToBase();
+      });
+
+      speedRange.addEventListener("input", function () {
+        delayMs = Number(speedRange.value);
+        speedValue.textContent = delayMs + " 毫秒";
+      });
+
+      initBars();
+      baseArray = createShuffledArray(ARRAY_SIZE);
+      resetToBase();
+    })();
+  </script>
+</body>
+</html>

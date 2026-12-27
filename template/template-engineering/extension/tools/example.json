@@ -1,0 +1,150 @@
+{
+  "schema": 1,
+  "id": "example",
+  "aliases": [
+    "sevenzip",
+    "archive-list"
+  ],
+  "name": "7-Zip",
+  "maker": "Igor Pavlov",
+  "homepage": "https://www.7-zip.org/",
+  "category": "automation",
+  "licence": "open",
+  "title": {
+    "zh": "檢視壓縮檔內容清單（7-Zip 範例）",
+    "en": "List archive contents (7-Zip example)"
+  },
+  "note": {
+    "zh": "僅執行唯讀清單查詢（7z l），不會解壓縮或修改檔案。",
+    "en": "Runs read-only archive listing (7z l) without extracting or modifying files."
+  },
+  "keywords": [
+    "7z",
+    "壓縮檔清單",
+    "壓縮檔內容",
+    "archive list",
+    "zip list"
+  ],
+  "file_types": [
+    "7z",
+    "zip",
+    "tar",
+    "gz"
+  ],
+  "find": {
+    "exe": [
+      "7z.exe"
+    ],
+    "folders": [
+      "%ProgramFiles%\\7-Zip",
+      "%ProgramFiles(x86)%\\7-Zip"
+    ],
+    "env": [],
+    "registry": [
+      {
+        "key": "HKLM\\SOFTWARE\\7-Zip",
+        "value": "Path"
+      }
+    ],
+    "installed": [
+      "7-Zip"
+    ],
+    "progid": [],
+    "path": true
+  },
+  "version": {
+    "args": [
+      "i"
+    ],
+    "pattern": "7-Zip\\s+([0-9]+\\.[0-9]+)"
+  },
+  "run": {
+    "args": [
+      "l",
+      "-slt",
+      "-y",
+      "*.zip",
+      "@{script}"
+    ],
+    "mode": "batch",
+    "script": {
+      "name": "filter.txt",
+      "language": "plaintext",
+      "encoding": "utf-8",
+      "newline": "lf",
+      "input": "file"
+    },
+    "timeout_s": 30,
+    "ok_codes": [
+      0,
+      2
+    ],
+    "single": false,
+    "window": false
+  },
+  "results": [
+    {
+      "glob": "*.log",
+      "view": "text",
+      "main": true
+    }
+  ],
+  "errors": {
+    "fail": [
+      "(?i)^ERROR:",
+      "(?i)Cannot open the file as archive"
+    ],
+    "ignore": [
+      "(?i)^Scanning the drive for archives:"
+    ],
+    "hints": [
+      {
+        "pattern": "(?i)Cannot open the file as archive",
+        "says": "The file is corrupted or not a supported archive format. Verify the file extension and ask the user for a valid archive."
+      },
+      {
+        "pattern": "(?i)Wrong password",
+        "says": "The archive is encrypted. Do not guess passwords; inform the user that a password-protected archive cannot be listed automatically."
+      }
+    ]
+  },
+  "guide": [
+    "The code block is a 7-Zip include listfile (filter.txt), one filename pattern per line, used with read-only listing (7z l -slt *.zip @filter.txt).",
+    "Do not write shell commands, paths to 7z.exe, or switches inside the block. Write only relative filename patterns such as * or *.csv.",
+    "Archive files provided via files= are copied into the current run folder; never use absolute paths or parent directory references (..).",
+    "The output from 7z -slt prints Path, Size, Packed Size, and Modified fields in bytes and ISO timestamps. Summarize file counts and total sizes for the user.",
+    "Do not attempt extraction, deletion, password brute-forcing, or interactive prompts; this description is strictly read-only."
+  ],
+  "examples": [
+    {
+      "request": {
+        "zh": "列出這個 zip 壓縮檔裡的所有檔案",
+        "en": "List all files inside this zip archive"
+      },
+      "script": [
+        "*"
+      ]
+    },
+    {
+      "request": {
+        "zh": "只列出壓縮檔中的 CSV 與 TXT 檔案",
+        "en": "List only CSV and TXT files inside the archive"
+      },
+      "script": [
+        "*.csv",
+        "*.txt"
+      ]
+    }
+  ],
+  "check": {
+    "script": [
+      "*"
+    ],
+    "expect": [
+      {
+        "kind": "text",
+        "contains": "7-Zip"
+      }
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "name": "your-language",
+  "publisher": "your-name",
+  "displayName": "%displayName%",
+  "description": "%description%",
+  "version": "0.1.0",
+  "engines": {
+    "vscode": "*"
+  },
+  "categories": [
+    "Language Packs"
+  ],
+  "alphabet": {
+    "api": 1,
+    "native": "your-language",
+    "language": {
+      "id": "xx",
+      "name": "Your language",
+      "file": "strings.json"
+    },
+    "features": [
+      {
+        "zh": "以此語言顯示介面",
+        "en": "Shows the interface in this language",
+        "usable": true
+      }
+    ]
+  }
+}

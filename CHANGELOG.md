@@ -1,0 +1,23 @@
+# Changelog / 版本紀錄
+
+## 1.0.0 Beta
+
+**新增 / Added**
+
+- 工作語言改以英文為主；介面語言以選單切換，並可由語言包加入其他語言。 / English first; the language is chosen from a menu, and packages can add more.
+- 影音工作室：圖片、影片、音樂與語音，局部重繪、放大、參考素材與分鏡。 / Media studio with repainting, enlarging, references and storyboards.
+- 軟體串接：3D 建模、機械製圖、3D 列印與加工、數值運算、電子電路、工程模擬、土木建築、化工、自動控制、文書、角色與遊戲。 / Connected programs in eleven fields.
+- 「下一步」：成品可接續為影片、3D 模型、角色或遊戲素材。 / Next step carries a result on.
+- 工作流排程、從中斷處繼續，以及成品來源清單。 / Schedules, going on after a stop, and a list of origins.
+- 繪圖板、連線視窗、可自訂的備援順序與 Gemini 網頁套件。 / Drawing board, connections window, backup order, Gemini web package.
+- 套件開發模板。 / Template for packages.
+- 編輯器支援 Arduino、Verilog、SystemVerilog 與 VHDL。 / Arduino, Verilog, SystemVerilog and VHDL in the editor.
+- 3D 檢視顯示貼圖、材質與頂點顏色。 / The 3D view shows textures, materials and corner colours.
+- 零件分離成多塊時會提醒 AI 修正。 / The AI is told when a part comes out in separate pieces.
+- 「說明」選單加入回報問題與社群討論。 / Report a problem and Community in the Help menu.
+
+**變更 / Changed**
+
+- 模型頁改為先安裝引擎，再搜尋或依硬體推薦模型。 / The model page starts with the engine, then search or recommendations.
+- 首次啟動預設為對話模式。 / A new user begins in chat mode.
+- 安裝程式不再附帶 Ollama；需要時才安裝。 / Ollama is no longer part of the installer.
