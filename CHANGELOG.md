@@ -15,6 +15,7 @@
 - 3D 檢視顯示貼圖、材質與頂點顏色。 / The 3D view shows textures, materials and corner colours.
 - 零件分離成多塊時會提醒 AI 修正。 / The AI is told when a part comes out in separate pieces.
 - 「說明」選單加入回報問題與社群討論。 / Report a problem and Community in the Help menu.
+- 從 GitHub 安裝技能（SKILL.md）：在延伸模組的搜尋框貼上網址，看過內容與授權後安裝，於訊息框輸入「/名稱」使用。 / Skills (SKILL.md) from GitHub: paste the address into the search field of the extensions panel, read the text and licence, install, and use with “/name” in the message box.
 
 **變更 / Changed**
 
