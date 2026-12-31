@@ -122,7 +122,7 @@ In the page script, listen with `az.on("tool", ...)` and respond using `az.call(
 
 ## 6. Engineering Descriptions
 
-Place one JSON file per installed program at `extension/tools/<id>.json`. The file name must match `id`, and unknown fields are rejected.
+Place one JSON file per installed program at `extension/tools/<id>.json`. The file name must match `id`, and unknown fields are rejected. `package.json` needs `alphabet.native` and `"api": 1`, and `publisher` is your own name. Once the package is installed and on, the AI can use the program; the user is asked before every run. An `id` that an official package already has is not taken, and descriptions that break the rules are skipped.
 
 - Required fields: `schema` (`1`), `id`, `name`, `maker`, `homepage`, `category` (`modeling`, `cad`, `fabrication`, `compute`, `electronics`, `simulation`, `civil`, `automation`, `chemical`, `office`, `game`), `licence` (`open`, `free`, `commercial`), `title` (`{zh, en}`), `keywords`, `find`, `run`, `guide` (200–4000 characters in English), `examples` (2–3 entries), and `check` (unless `mode` is `file_only`).
 - `find`: specifies `exe`, `folders`, `env`, `registry`, `installed`, `progid`, `path`, and `with`: files of which one must exist when another program runs it (PowerShell, AutoCAD, WSL); or `"must": true` in `version`, so that it is not taken for installed.

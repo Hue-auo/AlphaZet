@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light" data-light="day">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>無限響應工作室 | 工作檯</title>
+  <meta name="description" content="無限響應工作室作品總覽：AlphaZet、AlphaBook 與開發中的創作工具。">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-workspace" data-i18n="skipToMain">跳至主要內容</a>
+
+  <div class="studio-shell">
+    <header>
+      <!-- 分頁列 (Tab Bar) -->
+      <div class="tab-bar">
+        <div class="tab-list" role="tablist" aria-label="檢視模式" data-i18n-aria="viewModeAria">
+          <button
+            type="button"
+            id="tab-workbench"
+            class="tab-btn"
+            role="tab"
+            aria-selected="true"
+            aria-controls="panel-workbench"
+            data-view="workbench"
+          >
+            <svg class="tab-icon" viewBox="0 0 16 16" aria-hidden="true">
+              <rect x="1.5" y="2.5" width="13" height="8.5" rx="1.2"></rect>
+              <line x1="1.5" y1="13.5" x2="14.5" y2="13.5"></line>
+            </svg>
+            <span data-i18n="tabWorkbench">工作檯</span>
+          </button>
+          <button
+            type="button"
+            id="tab-list"
+            class="tab-btn"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-list"
+            tabindex="-1"
+            data-view="list"
+          >
+            <svg class="tab-icon" viewBox="0 0 16 16" aria-hidden="true">
+              <line x1="2" y1="4" x2="14" y2="4"></line>
+              <line x1="2" y1="8" x2="14" y2="8"></line>
+              <line x1="2" y1="12" x2="14" y2="12"></line>
+            </svg>
+            <span data-i18n="tabList">清單</span>
+          </button>
+        </div>
+        <div class="tab-meta" aria-hidden="true">
+          <span id="layout-readout">DESKTOP</span>
+          <span>/</span>
+          <span id="clock-readout">--:--</span>
+        </div>
+      </div>
+
+      <!-- 一條工具列 (Single Toolbar) -->
+      <div class="toolbar" role="toolbar" aria-label="工作室工具列" data-i18n-aria="toolbarAria">
+        <div class="toolbar-brand">
+          <svg class="studio-mark" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="2.5" y="2.5" width="19" height="19" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.6"></rect>
+            <path d="M6.5 15.5 L10.5 8.5 L14 14 L17.5 8.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <div class="brand-text">
+            <h1 class="brand-name" data-i18n="studioName">無限響應工作室</h1>
+            <span class="brand-sub" data-i18n="studioSub">工作檯與作品目錄</span>
+          </div>
+        </div>
+
+        <div class="toolbar-controls">
+          <button type="button" id="btn-theme" class="tool-btn" aria-pressed="false">
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <circle cx="8" cy="8" r="3.2"></circle>
+              <line x1="8" y1="1.5" x2="8" y2="3"></line>
+              <line x1="8" y1="13" x2="8" y2="14.5"></line>
+              <line x1="1.5" y1="8" x2="3" y2="8"></line>
+              <line x1="13" y1="8" x2="14.5" y2="8"></line>
+            </svg>
+            <span id="theme-label" data-i18n="themeDark">深色</span>
+          </button>
+          <span class="toolbar-divider" aria-hidden="true"></span>
+          <button type="button" id="btn-lang" class="tool-btn" lang="en">
+            <span id="lang-label">English</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-workspace" class="workspace-main">
+      <!-- 螢幕閱讀器即時狀態回報 -->
+      <div id="sr-status" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+      <!-- 工作檯檢視 -->
+      <section
+        id="panel-workbench"
+        class="view-panel"
+        role="tabpanel"
+        aria-labelledby="tab-workbench"
+      >
+        <div class="workbench-stage" id="workbench-stage">
+          <div class="scene-frame" id="scene-frame">
+            <svg
+              id="workbench-svg"
+              class="workbench-svg"
+              viewBox="0 0 1200 680"
+              role="group"
+              aria-labelledby="svg-title svg-desc"
+            >
+              <title id="svg-title">無限響應工作室工作檯</title>
+              <desc id="svg-desc">一張安靜的建築感工作檯，擺放 AlphaZet 與其附屬手機 App AlphaConnect、手寫筆記 AlphaBook，以及四件標示為開發中的工具：AlphaEdit、AlphaFlow、AlphaWave 與 AlphaDesign。</desc>
+
+              <defs>
+                <!-- Wall & Desk Surface Gradients -->
+                <linearGradient id="grad-wall" x1="0" y1="0" x2="1" y2="0.4">
+                  <stop offset="0%" stop-color="var(--wb-wall-1)"></stop>
+                  <stop offset="100%" stop-color="var(--wb-wall-2)"></stop>
+                </linearGradient>
+                <linearGradient id="grad-desk" x1="0" y1="0" x2="0.9" y2="1">
+                  <stop offset="0%" stop-color="var(--wb-desk-1)"></stop>
+                  <stop offset="100%" stop-color="var(--wb-desk-2)"></stop>
+                </linearGradient>
+                <linearGradient id="grad-metal" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="var(--wb-metal-edge)"></stop>
+                  <stop offset="45%" stop-color="var(--wb-metal-1)"></stop>
+                  <stop offset="100%" stop-color="var(--wb-metal-2)"></stop>
+                </linearGradient>
+                <linearGradient id="grad-graphite" x1="0" y1="0" x2="0.2" y2="1">
+                  <stop offset="0%" stop-color="var(--wb-graphite-1)"></stop>
+                  <stop offset="100%" stop-color="var(--wb-graphite-2)"></stop>
+                </linearGradient>
+                <linearGradient id="grad-paper-left" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="var(--wb-paper-1)"></stop>
+                  <stop offset="86%" stop-color="var(--wb-paper-1)"></stop>
+                  <stop offset="100%" stop-color="var(--wb-paper-2)"></stop>
+                </linearGradient>
+                <linearGradient id="grad-paper-right" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="var(--wb-paper-2)"></stop>
+                  <stop offset="16%" stop-color="var(--wb-paper-1)"></stop>
+                  <stop offset="100%" stop-color="var(--wb-paper-1)"></stop>
+                </linearGradient>
+                <linearGradient id="grad-light-beam" x1="0" y1="0" x2="1" y2="0.65">
+                  <stop offset="0%" stop-color="var(--light-beam-color)" stop-opacity="0.72"></stop>
+                  <stop offset="55%" stop-color="var(--light-beam-color)" stop-opacity="0.22"></stop>
+                  <stop offset="100%" stop-color="var(--light-beam-color)" stop-opacity="0"></stop>
+                </linearGradient>
+                <radialGradient id="grad-lamp-pool" cx="0.28" cy="0.32" r="0.58">
+                  <stop offset="0%" stop-color="#A4B3C2" stop-opacity="0.42"></stop>
+                  <stop offset="55%" stop-color="#4C5E70" stop-opacity="0.14"></stop>
+                  <stop offset="100%" stop-color="#4C5E70" stop-opacity="0"></stop>
+                </radialGradient>
+                <radialGradient id="grad-screen-glow" cx="0.5" cy="0.5" r="0.5">
+                  <stop offset="0%" stop-color="#A4B3C2" stop-opacity="0.34"></stop>
+                  <stop offset="100%" stop-color="#4C5E70" stop-opacity="0"></stop>
+                </radialGradient>
+                <filter id="soft-shadow" x="-15%" y="-15%" width="140%" height="145%">
+                  <feDropShadow dx="8" dy="10" stdDeviation="7" flood-color="#141A20" flood-opacity="0.18"></feDropShadow>
+                </filter>
+                <pattern id="paper-dots" width="12" height="12" patternUnits="userSpaceOnUse">
+                  <circle cx="2" cy="2" r="0.65" fill="var(--wb-paper-line)" opacity="0.65"></circle>
+                </pattern>
+              </defs>
+
+              <!-- Architectural Surface Layer (adapted dynamically per breakpoint) -->
+              <g id="wb-architecture">
+                <rect id="arch-wall" x="0" y="0" width="1200" height="112" fill="url(#grad-wall)"></rect>
+                <line id="arch-wall-seam" x1="0" y1="112" x2="1200" y2="112" stroke="var(--wb-desk-edge)" stroke-width="1"></line>
+                <rect id="arch-desk" x="0" y="112" width="1200" height="568" fill="url(#grad-desk)"></rect>
+                <rect id="arch-desk-front" x="0" y="658" width="1200" height="22" fill="var(--wb-desk-edge)" opacity="0.55"></rect>
+
+                <!-- Subtle Desk Mat under AlphaZet + AlphaConnect -->
+                <rect id="arch-mat" x="72" y="156" width="546" height="432" rx="14" fill="var(--wb-mat)" stroke="var(--wb-mat-stroke)" stroke-width="1"></rect>
+                <!-- Subtle Engraved Link Line connecting AlphaZet & AlphaConnect -->
+                <path id="arch-link-line" d="M 476 340 L 502 340" fill="none" stroke="var(--glacier)" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.45"></path>
+
+                <!-- Recessed Anodized Instrument Tray for In-Development Tools -->
+                <rect id="arch-tray" x="654" y="148" width="484" height="162" rx="12" fill="var(--wb-tray)" stroke="var(--wb-tray-stroke)" stroke-width="1"></rect>
+                <text id="arch-tray-label" x="672" y="170" fill="var(--ink-faint)" font-size="11" font-family="var(--font-mono)" letter-spacing="0.06em">IN DEVELOPMENT</text>
+              </g>
+
+              <!-- 1. AlphaZet: AI Workbench Desktop Monitor + Keyboard -->
+              <g class="wb-slot" data-slot="alphazet" transform="translate(96, 178) scale(1)">
+                <a class="wb-item" data-item="alphazet" href="../index.zh.html" aria-label="AlphaZet — 電腦上的 AI 工作台">
+                  <rect class="wb-focus-halo" x="-8" y="-8" width="396" height="398" rx="14"></rect>
+
+                  <!-- Soft desk glow when monitor wakes -->
+                  <ellipse class="az-desk-glow" cx="190" cy="282" rx="170" ry="38" fill="url(#grad-screen-glow)"></ellipse>
+
+                  <!-- Monitor Stand -->
+                  <g filter="url(#soft-shadow)">
+                    <path d="M 136 254 L 244 254 L 254 274 L 126 274 Z" fill="url(#grad-metal)" stroke="var(--wb-metal-2)" stroke-width="0.8"></path>
+                    <rect x="174" y="218" width="32" height="42" rx="2" fill="url(#grad-metal)"></rect>
+                  </g>
+
+                  <!-- Monitor Chassis -->
+                  <g filter="url(#soft-shadow)">
+                    <rect x="14" y="12" width="352" height="220" rx="10" fill="url(#grad-graphite)" stroke="var(--wb-graphite-stroke)" stroke-width="1.2"></rect>
+                    <rect x="24" y="22" width="332" height="196" rx="4" fill="var(--wb-screen-off)"></rect>
+                    <!-- Standby reflection diagonal -->
+                    <polygon points="24,22 152,22 76,218 24,218" fill="#FFFFFF" opacity="0.035"></polygon>
+                    <!-- Standby indicator LED -->
+                    <circle cx="348" cy="225" r="2.2" fill="var(--glacier)"></circle>
+                  </g>
+
+                  <!-- Monitor Active UI (螢幕亮起) -->
+                  <g class="az-screen-active">
+                    <rect x="24" y="22" width="332" height="196" rx="4" fill="var(--wb-screen-on)"></rect>
+                    <!-- Mini Tab Bar -->
+                    <rect x="24" y="22" width="332" height="16" rx="3" fill="#182028"></rect>
+                    <rect x="30" y="25" width="46" height="13" rx="2" fill="#2A3744"></rect>
+                    <rect x="34" y="26" width="38" height="2" fill="var(--wb-screen-ui)"></rect>
+                    <rect x="82" y="28" width="34" height="4" rx="1.5" fill="var(--wb-screen-ui-dim)"></rect>
+                    <!-- Mini Toolbar -->
+                    <rect x="24" y="38" width="332" height="12" fill="#202B36"></rect>
+                    <circle cx="33" cy="44" r="2" fill="var(--wb-screen-ui)"></circle>
+                    <rect x="42" y="42.5" width="40" height="3" rx="1.5" fill="var(--wb-screen-ui-dim)"></rect>
+                    <rect x="312" y="41.5" width="34" height="5" rx="2" fill="var(--wb-screen-ui)" opacity="0.5"></rect>
+                    <!-- Left Sidebar / Prompt & Code Lines -->
+                    <rect x="32" y="58" width="108" height="148" rx="3" fill="#1A232C"></rect>
+                    <rect x="40" y="68" width="66" height="4" rx="2" fill="var(--wb-screen-ui)" opacity="0.85"></rect>
+                    <rect x="40" y="79" width="84" height="3" rx="1.5" fill="var(--wb-screen-ui-dim)"></rect>
+                    <rect x="40" y="88" width="72" height="3" rx="1.5" fill="var(--wb-screen-ui-dim)"></rect>
+                    <rect x="40" y="102" width="52" height="4" rx="2" fill="var(--wb-screen-ui)" opacity="0.65"></rect>
+                    <rect x="40" y="113" width="88" height="3" rx="1.5" fill="var(--wb-screen-ui-dim)"></rect>
+                    <rect x="40" y="122" width="78" height="3" rx="1.5" fill="var(--wb-screen-ui-dim)"></rect>
+                    <rect x="40" y="138" width="62" height="3" rx="1.5" fill="var(--wb-screen-ui-dim)"></rect>
+                    <!-- Right Technical Canvas Pane -->
+                    <rect x="148" y="58" width="198" height="148" rx="3" fill="#1D2731"></rect>
+                    <path d="M 176 152 L 216 96 L 266 116 L 312 88" fill="none" stroke="var(--wb-screen-ui)" stroke-width="1.5" opacity="0.85"></path>
+                    <circle cx="176" cy="152" r="3.5" fill="var(--wb-screen-ui)"></circle>
+                    <circle cx="216" cy="96" r="3.5" fill="var(--wb-screen-ui)"></circle>
+                    <circle cx="266" cy="116" r="3.5" fill="var(--wb-screen-ui)"></circle>
+                    <circle cx="312" cy="88" r="3.5" fill="var(--wb-screen-ui)"></circle>
+                    <!-- Mini Floating Property Pill inside screen -->
+                    <rect x="192" y="182" width="110" height="14" rx="7" fill="#2A3744" stroke="var(--wb-screen-ui)" stroke-width="0.7" opacity="0.9"></rect>
+                  </g>
+
+                  <!-- Low-profile Mechanical Keyboard -->
+                  <g filter="url(#soft-shadow)">
+                    <rect x="42" y="294" width="296" height="82" rx="7" fill="url(#grad-metal)" stroke="var(--wb-metal-2)" stroke-width="1"></rect>
+                    <rect x="50" y="302" width="280" height="66" rx="4" fill="var(--wb-graphite-2)"></rect>
+                    <!-- Key Rows -->
+                    <g fill="var(--wb-graphite-1)">
+                      <rect x="56" y="308" width="24" height="10" rx="2"></rect>
+                      <rect x="84" y="308" width="20" height="10" rx="2"></rect>
+                      <rect x="108" y="308" width="20" height="10" rx="2"></rect>
+                      <rect x="132" y="308" width="20" height="10" rx="2"></rect>
+                      <rect x="156" y="308" width="20" height="10" rx="2"></rect>
+                      <rect x="180" y="308" width="20" height="10" rx="2"></rect>
+                      <rect x="204" y="308" width="20" height="10" rx="2"></rect>
+                      <rect x="228" y="308" width="20" height="10" rx="2"></rect>
+                      <rect x="252" y="308" width="20" height="10" rx="2"></rect>
+                      <rect x="276" y="308" width="20" height="10" rx="2"></rect>
+                      <rect x="300" y="308" width="24" height="10" rx="2"></rect>
+
+                      <rect x="56" y="322" width="30" height="10" rx="2"></rect>
+                      <rect x="90" y="322" width="20" height="10" rx="2"></rect>
+                      <rect x="114" y="322" width="20" height="10" rx="2"></rect>
+                      <rect x="138" y="322" width="20" height="10" rx="2"></rect>
+                      <rect x="162" y="322" width="20" height="10" rx="2"></rect>
+                      <rect x="186" y="322" width="20" height="10" rx="2"></rect>
+                      <rect x="210" y="322" width="20" height="10" rx="2"></rect>
+                      <rect x="234" y="322" width="20" height="10" rx="2"></rect>
+                      <rect x="258" y="322" width="20" height="10" rx="2"></rect>
+                      <rect x="282" y="322" width="42" height="10" rx="2"></rect>
+
+                      <rect x="56" y="336" width="38" height="10" rx="2"></rect>
+                      <rect x="98" y="336" width="20" height="10" rx="2"></rect>
+                      <rect x="122" y="336" width="20" height="10" rx="2"></rect>
+                      <rect x="146" y="336" width="20" height="10" rx="2"></rect>
+                      <rect x="170" y="336" width="20" height="10" rx="2"></rect>
+                      <rect x="194" y="336" width="20" height="10" rx="2"></rect>
+                      <rect x="218" y="336" width="20" height="10" rx="2"></rect>
+                      <rect x="242" y="336" width="20" height="10" rx="2"></rect>
+                      <rect x="266" y="336" width="58" height="10" rx="2" fill="var(--glacier)" opacity="0.65"></rect>
+
+                      <rect x="56" y="350" width="28" height="10" rx="2"></rect>
+                      <rect x="88" y="350" width="28" height="10" rx="2"></rect>
+                      <rect x="120" y="350" width="128" height="10" rx="2"></rect>
+                      <rect x="252" y="350" width="22" height="10" rx="2"></rect>
+                      <rect x="278" y="350" width="22" height="10" rx="2"></rect>
+                      <rect x="304" y="350" width="20" height="10" rx="2"></rect>
+                    </g>
+                  </g>
+
+                  <!-- Subtle Etched Label -->
+                  <text x="190" y="394" text-anchor="middle" fill="var(--ink-muted)" font-size="11.5" font-weight="600" letter-spacing="0.03em">AlphaZet</text>
+                </a>
+              </g>
+
+              <!-- 2. AlphaConnect: Companion Phone right beside AlphaZet (附屬 App，不是獨立作品) -->
+              <g class="wb-slot" data-slot="alphaconnect" transform="translate(504, 248) scale(1)">
+                <a class="wb-item" data-item="alphaconnect" href="../index.zh.html" aria-label="AlphaConnect — AlphaZet 的附屬手機應用程式">
+                  <rect class="wb-focus-halo" x="-8" y="-8" width="106" height="196" rx="14"></rect>
+
+                  <!-- Link pulse indicator toward AlphaZet -->
+                  <g class="ac-link-pulse">
+                    <circle cx="-10" cy="84" r="3" fill="var(--glacier)"></circle>
+                    <path d="M -22 76 Q -16 84 -22 92" fill="none" stroke="var(--glacier)" stroke-width="1.4" stroke-linecap="round"></path>
+                  </g>
+
+                  <!-- Machined Aluminum Dock + Graphite Phone Body -->
+                  <g filter="url(#soft-shadow)">
+                    <rect x="6" y="138" width="78" height="24" rx="5" fill="url(#grad-metal)" stroke="var(--wb-metal-2)" stroke-width="0.8"></rect>
+                    <rect x="12" y="8" width="66" height="142" rx="11" fill="url(#grad-graphite)" stroke="var(--wb-graphite-stroke)" stroke-width="1.2"></rect>
+                    <rect x="17" y="15" width="56" height="128" rx="7" fill="var(--wb-screen-off)"></rect>
+                    <!-- Speaker slot -->
+                    <rect x="37" y="19" width="16" height="2.2" rx="1.1" fill="#414B56"></rect>
+                  </g>
+
+                  <!-- Active Remote Control UI on Phone -->
+                  <g class="ac-screen-active">
+                    <rect x="17" y="15" width="56" height="128" rx="7" fill="var(--wb-screen-on)"></rect>
+                    <rect x="23" y="28" width="44" height="26" rx="3" fill="#1A232C" stroke="var(--wb-screen-ui)" stroke-width="0.7"></rect>
+                    <line x1="28" y1="36" x2="54" y2="36" stroke="var(--wb-screen-ui)" stroke-width="1.5"></line>
+                    <line x1="28" y1="43" x2="46" y2="43" stroke="var(--wb-screen-ui-dim)" stroke-width="1.5"></line>
+                    <!-- Remote touchpad & control pill -->
+                    <rect x="23" y="62" width="44" height="46" rx="4" fill="#182028"></rect>
+                    <circle cx="45" cy="85" r="7" fill="none" stroke="var(--wb-screen-ui)" stroke-width="1.2"></circle>
+                    <circle cx="45" cy="85" r="2" fill="var(--wb-screen-ui)"></circle>
+                    <rect x="25" y="116" width="40" height="14" rx="7" fill="var(--glacier)" opacity="0.72"></rect>
+                  </g>
+
+                  <text x="45" y="178" text-anchor="middle" fill="var(--ink-faint)" font-size="10.5" font-weight="500">AlphaConnect</text>
+                </a>
+              </g>
+
+              <!-- 3. AlphaBook: Open Linen-Bound Handwritten Notebook + Aluminum Stylus -->
+              <g class="wb-slot" data-slot="alphabook" transform="translate(668, 348) scale(1)">
+                <a class="wb-item" data-item="alphabook" href="alphabook.html" aria-label="AlphaBook — 手寫筆記">
+                  <rect class="wb-focus-halo" x="-8" y="-8" width="376" height="248" rx="14"></rect>
+
+                  <!-- Notebook Cover & Bound Pages -->
+                  <g filter="url(#soft-shadow)">
+                    <rect x="8" y="10" width="308" height="206" rx="6" fill="var(--wb-cover)" stroke="var(--wb-cover-dark)" stroke-width="1.2"></rect>
+                    <!-- Left Page -->
+                    <rect x="16" y="18" width="144" height="190" rx="2" fill="url(#grad-paper-left)"></rect>
+                    <rect x="16" y="18" width="144" height="190" fill="url(#paper-dots)"></rect>
+                    <!-- Right Base Page (visible under lifting page) -->
+                    <rect x="160" y="18" width="148" height="190" rx="2" fill="var(--wb-paper-2)"></rect>
+                    <rect x="160" y="18" width="144" height="190" rx="2" fill="var(--wb-paper-1)"></rect>
+                  </g>
+
+                  <!-- Left Page Handwritten Diagram & Notes -->
+                  <g opacity="0.82">
+                    <line x1="32" y1="42" x2="112" y2="42" stroke="var(--wb-paper-ink)" stroke-width="1.6" stroke-linecap="round"></line>
+                    <line x1="32" y1="54" x2="136" y2="54" stroke="var(--wb-paper-line)" stroke-width="1.1"></line>
+                    <line x1="32" y1="68" x2="122" y2="68" stroke="var(--wb-paper-line)" stroke-width="1.1"></line>
+                    <!-- Architectural sketch box -->
+                    <rect x="34" y="88" width="98" height="58" rx="2" fill="none" stroke="var(--wb-paper-ink)" stroke-width="1.2" stroke-dasharray="3 2"></rect>
+                    <path d="M 46 134 C 64 102, 88 128, 120 100" fill="none" stroke="var(--glacier)" stroke-width="1.6" stroke-linecap="round"></path>
+                    <line x1="32" y1="168" x2="132" y2="168" stroke="var(--wb-paper-line)" stroke-width="1.1"></line>
+                    <line x1="32" y1="180" x2="104" y2="180" stroke="var(--wb-paper-line)" stroke-width="1.1"></line>
+                  </g>
+
+                  <!-- Soft shadow revealed when top right leaf lifts -->
+                  <polygon class="ab-page-curl-shadow" points="160,18 304,18 296,208 160,208" fill="#1B232B" opacity="0.16"></polygon>
+
+                  <!-- Interactive Lifting Right Paper Leaf (書本會微微翻頁) -->
+                  <g class="ab-page-leaf">
+                    <rect x="160" y="18" width="144" height="190" rx="2" fill="url(#grad-paper-right)" stroke="var(--wb-paper-line)" stroke-width="0.7"></rect>
+                    <rect x="160" y="18" width="144" height="190" fill="url(#paper-dots)"></rect>
+                    <!-- Clean handwritten stroke lines on right page -->
+                    <path d="M 178 48 Q 204 44 232 47 T 278 46" fill="none" stroke="var(--wb-paper-ink)" stroke-width="1.5" stroke-linecap="round"></path>
+                    <path d="M 178 66 Q 214 64 252 67" fill="none" stroke="var(--wb-paper-ink)" stroke-width="1.2" stroke-linecap="round" opacity="0.75"></path>
+                    <path d="M 178 84 Q 218 81 268 85" fill="none" stroke="var(--wb-paper-ink)" stroke-width="1.2" stroke-linecap="round" opacity="0.7"></path>
+                    <circle cx="228" cy="134" r="24" fill="none" stroke="var(--glacier)" stroke-width="1.3" opacity="0.75"></circle>
+                    <line x1="196" y1="134" x2="260" y2="134" stroke="var(--wb-paper-line)" stroke-width="1"></line>
+                    <line x1="228" y1="102" x2="228" y2="166" stroke="var(--wb-paper-line)" stroke-width="1"></line>
+                    <!-- Subtle lifted corner highlight -->
+                    <polygon points="282,208 304,186 304,208" fill="var(--wb-paper-2)" opacity="0.85"></polygon>
+                  </g>
+
+                  <!-- Center Spine & Glacier-Blue Ribbon Bookmark -->
+                  <line x1="160" y1="14" x2="160" y2="212" stroke="var(--wb-cover-dark)" stroke-width="1.6" opacity="0.5"></line>
+                  <path d="M 157 14 L 163 14 L 163 226 L 160 221 L 157 226 Z" fill="var(--glacier)"></path>
+
+                  <!-- Machined Aluminum Stylus -->
+                  <g class="ab-stylus" filter="url(#soft-shadow)">
+                    <rect x="332" y="34" width="11" height="148" rx="5.5" fill="url(#grad-metal)" stroke="var(--wb-metal-2)" stroke-width="0.8"></rect>
+                    <polygon points="332,182 343,182 337.5,198" fill="var(--wb-graphite-1)"></polygon>
+                    <rect x="334" y="64" width="7" height="18" rx="1.5" fill="var(--glacier)" opacity="0.7"></rect>
+                  </g>
+
+                  <text x="164" y="236" text-anchor="middle" fill="var(--ink-muted)" font-size="11.5" font-weight="600" letter-spacing="0.03em">AlphaBook</text>
+                </a>
+              </g>
+
+              <!-- 4. AlphaEdit (開發中 — Precision Optical Exposure Dial) -->
+              <g class="wb-slot" data-slot="alphaedit" transform="translate(676, 182) scale(0.92)">
+                <g class="wb-item" data-item="alphaedit" role="button" tabindex="0" aria-disabled="true" aria-label="AlphaEdit — 修圖工具，開發中">
+                  <rect class="wb-focus-halo" x="-6" y="-6" width="118" height="130" rx="12"></rect>
+                  <g filter="url(#soft-shadow)">
+                    <rect x="4" y="4" width="98" height="98" rx="12" fill="url(#grad-graphite)" stroke="var(--wb-graphite-stroke)" stroke-width="1"></rect>
+                    <!-- Calibration ticks -->
+                    <circle cx="53" cy="53" r="37" fill="none" stroke="var(--wb-metal-1)" stroke-width="1" stroke-dasharray="2 6" opacity="0.6"></circle>
+                    <!-- Rotating Dial (旋鈕轉動) -->
+                    <g class="ae-dial-rotor">
+                      <circle cx="53" cy="53" r="29" fill="url(#grad-metal)" stroke="var(--wb-metal-2)" stroke-width="1"></circle>
+                      <circle cx="53" cy="53" r="20" fill="var(--wb-graphite-2)"></circle>
+                      <circle cx="53" cy="53" r="9" fill="none" stroke="var(--glacier)" stroke-width="1.3"></circle>
+                      <line x1="53" y1="26" x2="53" y2="34" stroke="var(--glacier)" stroke-width="2.2" stroke-linecap="round"></line>
+                    </g>
+                  </g>
+                  <text x="53" y="118" text-anchor="middle" fill="var(--ink-faint)" font-size="11" font-weight="500">AlphaEdit</text>
+                </g>
+              </g>
+
+              <!-- 5. AlphaFlow (開發中 — Video Jog-Shuttle Controller) -->
+              <g class="wb-slot" data-slot="alphaflow" transform="translate(792, 182) scale(0.92)">
+                <g class="wb-item" data-item="alphaflow" role="button" tabindex="0" aria-disabled="true" aria-label="AlphaFlow — 影片工具，開發中">
+                  <rect class="wb-focus-halo" x="-6" y="-6" width="118" height="130" rx="12"></rect>
+                  <g filter="url(#soft-shadow)">
+                    <rect x="4" y="4" width="98" height="98" rx="12" fill="url(#grad-graphite)" stroke="var(--wb-graphite-stroke)" stroke-width="1"></rect>
+                    <!-- Top timecode strip -->
+                    <rect x="16" y="14" width="74" height="10" rx="2.5" fill="var(--wb-screen-off)"></rect>
+                    <line x1="22" y1="19" x2="84" y2="19" stroke="var(--wb-screen-ui-dim)" stroke-width="1.4"></line>
+                    <rect class="af-playhead" x="34" y="15.5" width="3" height="7" rx="1" fill="var(--glacier)"></rect>
+                    <!-- Rotating Jog-Shuttle Ring (旋鈕轉動) -->
+                    <g class="af-shuttle-rotor">
+                      <circle cx="53" cy="62" r="27" fill="url(#grad-metal)" stroke="var(--wb-metal-2)" stroke-width="1"></circle>
+                      <circle cx="53" cy="62" r="19" fill="var(--wb-graphite-2)"></circle>
+                      <circle cx="63" cy="52" r="4.2" fill="var(--wb-metal-1)" opacity="0.85"></circle>
+                    </g>
+                  </g>
+                  <text x="53" y="118" text-anchor="middle" fill="var(--ink-faint)" font-size="11" font-weight="500">AlphaFlow</text>
+                </g>
+              </g>
+
+              <!-- 6. AlphaWave (開發中 — Rotary Audio Attenuator & Level Meter) -->
+              <g class="wb-slot" data-slot="alphawave" transform="translate(908, 182) scale(0.92)">
+                <g class="wb-item" data-item="alphawave" role="button" tabindex="0" aria-disabled="true" aria-label="AlphaWave — 音樂工具，開發中">
+                  <rect class="wb-focus-halo" x="-6" y="-6" width="118" height="130" rx="12"></rect>
+                  <g filter="url(#soft-shadow)">
+                    <rect x="4" y="4" width="98" height="98" rx="12" fill="url(#grad-graphite)" stroke="var(--wb-graphite-stroke)" stroke-width="1"></rect>
+                    <!-- Level Meter Bars -->
+                    <g>
+                      <rect x="18" y="76" width="8" height="14" rx="1.5" fill="var(--glacier)" class="aw-meter-active"></rect>
+                      <rect x="18" y="59" width="8" height="13" rx="1.5" fill="var(--glacier)" class="aw-meter-active"></rect>
+                      <rect x="18" y="42" width="8" height="13" rx="1.5" fill="var(--glacier)" class="aw-meter-active"></rect>
+                      <rect x="18" y="25" width="8" height="13" rx="1.5" fill="var(--wb-screen-ui-dim)"></rect>
+                    </g>
+                    <!-- Rotating Audio Gain Knob (旋鈕轉動) -->
+                    <g class="aw-knob-rotor">
+                      <circle cx="64" cy="54" r="24" fill="url(#grad-metal)" stroke="var(--wb-metal-2)" stroke-width="1"></circle>
+                      <circle cx="64" cy="54" r="17" fill="var(--wb-graphite-2)"></circle>
+                      <line x1="64" y1="39" x2="64" y2="48" stroke="var(--glacier)" stroke-width="2.4" stroke-linecap="round"></line>
+                    </g>
+                  </g>
+                  <text x="53" y="118" text-anchor="middle" fill="var(--ink-faint)" font-size="11" font-weight="500">AlphaWave</text>
+                </g>
+              </g>
+
+              <!-- 7. AlphaDesign (開發中 — Architectural Scale & Caliper Plate) -->
+              <g class="wb-slot" data-slot="alphadesign" transform="translate(1024, 182) scale(0.92)">
+                <g class="wb-item" data-item="alphadesign" role="button" tabindex="0" aria-disabled="true" aria-label="AlphaDesign — 設計工具，開發中">
+                  <rect class="wb-focus-halo" x="-6" y="-6" width="118" height="130" rx="12"></rect>
+                  <g filter="url(#soft-shadow)">
+                    <rect x="4" y="4" width="98" height="98" rx="12" fill="url(#grad-metal)" stroke="var(--wb-metal-2)" stroke-width="1"></rect>
+                    <!-- Proportion Grid Plate -->
+                    <rect x="14" y="14" width="78" height="52" rx="4" fill="var(--wb-graphite-2)"></rect>
+                    <g class="ad-grid-glow" stroke="var(--wb-screen-ui)" stroke-width="0.9" fill="none">
+                      <rect x="24" y="22" width="38" height="36"></rect>
+                      <line x1="48" y1="22" x2="48" y2="58"></line>
+                      <circle cx="70" cy="40" r="10"></circle>
+                    </g>
+                    <!-- Precision Scale Rail & Sliding Caliper -->
+                    <rect x="14" y="74" width="78" height="18" rx="3" fill="var(--wb-graphite-1)"></rect>
+                    <g stroke="var(--wb-metal-edge)" stroke-width="1" opacity="0.65">
+                      <line x1="22" y1="74" x2="22" y2="80"></line>
+                      <line x1="34" y1="74" x2="34" y2="82"></line>
+                      <line x1="46" y1="74" x2="46" y2="80"></line>
+                      <line x1="58" y1="74" x2="58" y2="82"></line>
+                      <line x1="70" y1="74" x2="70" y2="80"></line>
+                      <line x1="82" y1="74" x2="82" y2="82"></line>
+                    </g>
+                    <rect class="ad-caliper-slide" x="28" y="72" width="14" height="22" rx="2" fill="var(--glacier)" stroke="var(--wb-metal-edge)" stroke-width="0.8"></rect>
+                  </g>
+                  <text x="53" y="118" text-anchor="middle" fill="var(--ink-faint)" font-size="11" font-weight="500">AlphaDesign</text>
+                </g>
+              </g>
+
+              <!-- Directional Side-Light & Time-of-Day Overlay Layer -->
+              <g id="wb-lighting" pointer-events="none">
+                <polygon id="light-beam" class="wb-light-beam" points="0,0 520,0 780,680 0,680" fill="url(#grad-light-beam)"></polygon>
+                <rect id="light-ambient" class="wb-ambient-tint" x="0" y="0" width="1200" height="680" fill="var(--light-ambient-tint)"></rect>
+                <ellipse id="light-lamp" class="wb-lamp-glow" cx="340" cy="270" rx="380" ry="260" fill="url(#grad-lamp-pool)"></ellipse>
+              </g>
+            </svg>
+
+            <!-- 帶箭頭的小視窗 (Arrowed Popover) -->
+            <div
+              id="item-popover"
+              class="item-popover"
+              role="tooltip"
+              data-placement="top"
+              aria-hidden="true"
+            >
+              <span class="popover-arrow" id="popover-arrow" aria-hidden="true"></span>
+              <div class="popover-head">
+                <h2 class="popover-title" id="popover-title"></h2>
+                <span class="status-badge" id="popover-badge"></span>
+              </div>
+              <p class="popover-desc" id="popover-desc"></p>
+              <div class="popover-action" id="popover-action"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 浮動屬性條 (Floating Property Bar) -->
+        <aside class="property-bar" aria-label="工作檯屬性與光線控制" data-i18n-aria="propBarAria">
+          <div class="prop-group">
+            <span class="prop-label" data-i18n="propInspect">目前項目</span>
+            <span class="prop-value" id="prop-selected" data-i18n="propDefault">滑過或聚焦檯上物品以檢視</span>
+          </div>
+          <span class="prop-sep" aria-hidden="true"></span>
+          <div class="prop-group">
+            <span class="prop-label" data-i18n="propLight">光線</span>
+            <div class="light-pills" role="group" aria-label="日夜光線切換" data-i18n-aria="lightGroupAria">
+              <button type="button" class="light-pill" data-light-mode="auto" aria-pressed="true" data-i18n="lightAuto">自動</button>
+              <button type="button" class="light-pill" data-light-mode="morning" aria-pressed="false" data-i18n="lightMorning">晨光</button>
+              <button type="button" class="light-pill" data-light-mode="day" aria-pressed="false" data-i18n="lightDay">日間</button>
+              <button type="button" class="light-pill" data-light-mode="dusk" aria-pressed="false" data-i18n="lightDusk">黃昏</button>
+              <button type="button" class="light-pill" data-light-mode="night" aria-pressed="false" data-i18n="lightNight">夜間</button>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- 清單模式檢視 -->
+      <section
+        id="panel-list"
+        class="view-panel"
+        role="tabpanel"
+        aria-labelledby="tab-list"
+        hidden
+      >
+        <div class="list-container">
+          <div class="list-controls">
+            <div class="search-box">
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <circle cx="7" cy="7" r="4.5"></circle>
+                <line x1="10.5" y1="10.5" x2="14" y2="14"></line>
+              </svg>
+              <label class="sr-only" for="list-search" data-i18n="searchLabel">搜尋作品</label>
+              <input
+                type="search"
+                id="list-search"
+                class="search-input"
+                placeholder="搜尋名稱、類型或說明"
+                data-i18n-placeholder="searchPlaceholder"
+                autocomplete="off"
+              >
+            </div>
+
+            <div class="filter-group" role="group" aria-label="狀態篩選" data-i18n-aria="filterAria">
+              <button type="button" class="filter-btn" data-filter="all" aria-pressed="true" data-i18n="filterAll">全部</button>
+              <button type="button" class="filter-btn" data-filter="live" aria-pressed="false" data-i18n="filterLive">已發表</button>
+              <button type="button" class="filter-btn" data-filter="dev" aria-pressed="false" data-i18n="filterDev">開發中</button>
+            </div>
+          </div>
+
+          <div id="card-grid" class="card-grid" aria-live="polite"></div>
+          <div id="list-empty" class="empty-state" hidden data-i18n="listEmpty">找不到符合條件的作品。</div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="studio-footer">
+      <p data-i18n="footerBrand">無限響應工作室</p>
+      <p data-i18n="footerNote">僅使用本機資源，不建立外部連線。</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

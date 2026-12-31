@@ -1,25 +1,184 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AlphaZet | Native AI workbench for Windows</title><meta name="description" content="Chat, code, media and the engineering software you already have, in one light Windows program."><meta property="og:title" content="AlphaZet | Native AI workbench for Windows"><meta property="og:description" content="Chat, code, media and the engineering software you already have, in one light Windows program."><meta property="og:type" content="website"><meta property="og:image" content="https://hue-auo.github.io/AlphaZet/card.png"><link rel="icon" href="logo.png"><link rel="alternate" hreflang="zh-Hant" href="index.zh.html"><link rel="stylesheet" href="parts.css"><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="web.css"></head><body>
-<nav><div class="w"><a class="brand" href="index.html"><img src="logo.png" alt="" width="22" height="22">AlphaZet</a><a href="agent.html">AI</a><a href="software.html">Software</a><a href="create.html">Create</a><a href="ide.html">IDE</a><a href="packs.html">Packs</a><a class="lang" href="index.zh.html" lang="zh-Hant">中文</a><a class="pill" href="download.html">Download</a><button class="menu" type="button" aria-expanded="false">Menu</button></div></nav>
+<html lang="en"><head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AlphaZet | Native AI workbench for Windows 11</title>
+<meta name="description" content="A native 64-bit Windows 11 AI workbench written in Rust without Electron: bring your installed AIs, local models, editor and desktop software into one window.">
+<meta property="og:title" content="AlphaZet | Native AI workbench for Windows 11">
+<meta property="og:description" content="A native 64-bit Windows 11 AI workbench written in Rust without Electron: bring your installed AIs, local models, editor and desktop software into one window.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="card.png">
+
+<link rel="icon" href="logo.png">
+<link rel="alternate" hreflang="zh-Hant" href="index.zh.html">
+<link rel="stylesheet" href="parts.css">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="web.css">
+<link rel="stylesheet" href="book.css">
+</head><body>
+<nav><div class="w">
+  <a class="brand" href="index.html"><img src="logo.png" alt="" width="22" height="22">AlphaZet</a>
+  <a href="agent.html">AI</a>
+  <a href="software.html">Software</a>
+  <a href="create.html">Create</a>
+  <a href="ide.html">IDE</a>
+  <a href="packs.html">Packs</a>
+  <a href="https://hue-auo.github.io/index.html#development">Plans</a>
+  <span class="nav-sep" aria-hidden="true"></span>
+  <a href="https://hue-auo.github.io/AlphaBook/index.html">AlphaBook</a>
+  <a href="https://hue-auo.github.io/index.html">Studio</a>
+  <a href="support.html">Support</a>
+  <a class="lang" href="index.zh.html" lang="zh-Hant">中文</a>
+  <a class="pill" href="download.html">Download</a>
+  <button class="menu" type="button" aria-expanded="false">Menu</button>
+</div></nav>
+
 <main id="top">
-<header class="hero"><p class="eyebrow">AlphaZet V1.0.0_Beta</p><h1>Your AIs and your software,<br>in one window.</h1>
-<p class="lead">A light Windows program for chatting with several AIs, writing code and letting them work in the CAD, circuit and office software you already have. Bring your own accounts or keys, or run a model on your own PC.</p><p class="newyear" hidden>Happy New Year. This is the first public version.</p>
-<p class="act"><a class="pill big" href="download.html">Download</a><a class="more" href="#film">Watch in 30 seconds</a></p>
-<div class="stage" id="film"><video controls playsinline preload="none" poster="film.webp"><source src="film.mp4" type="video/mp4"></video></div></header>
+<header class="hero">
+  <p class="eyebrow">AlphaZet V1.0.0 Final · Windows 11 64-bit · Free for noncommercial use</p>
+  <h1>A native workbench<br>for your AIs and your software.</h1>
+  <p class="lead">AlphaZet is written in Rust for Windows 11. One window holds command line AIs, cloud services and local models, an editor, media tools, and the professional programs installed on your PC.</p>
+  <p class="newyear" hidden>The first final release is out.</p>
+  <p class="act"><a class="pill big" href="download.html">Download</a><a class="more" href="#film">Watch in 30 seconds</a></p>
+  <p class="cap">Early version, may be unstable. Please back up important data.</p>
+  <div class="stage" id="film"><video controls playsinline preload="none" poster="film.webp"><source src="film.mp4" type="video/mp4"></video></div>
+</header>
 
-<section class="facts"><div class="w"><div><b>18</b><span>programs we ran for real</span></div><div><b>79<small>MB</small></b><span>of memory when idle</span></div><div><b>0</b><span>outside connections when idle</span></div></div><p class="cap">Memory and connections: medians of 10 measurements with only the editor open. <a href="ide.html#speed">Method and all data</a></p></section>
+<section class="facts">
+  <div class="w">
+    <div><b>18</b><span>programs we ran for real</span></div>
+    <div><b>79<small>MB</small></b><span>of memory when idle</span></div>
+    <div><b>0</b><span>outside connections when idle</span></div>
+  </div>
+  <p class="cap">Medians of 10 measurements with only the editor open. When idle, nothing is started in the background. <a href="ide.html#speed">Method and all data</a></p>
+</section>
 
-<section class="s grey" id="software"><div class="w split"><div><h2>Ask for a part, and it<br>really opens OpenSCAD.</h2><p>Circuits, maps, spreadsheets and videos work the same way. The AI writes a script, the program on your PC runs it, and when something fails the AI gets the error and tries again.</p><p class="act left"><a class="more" href="software.html">See connected software</a></p></div><figure class="shot"><img src="img/run.webp" alt="A real chat: the AI made this part with OpenSCAD" loading="lazy" width="2240" height="1628"></figure></div></section>
+<section class="s grey" id="agent"><div class="w split flip">
+  <div>
+    <h2>Not tied to one AI.</h2>
+    <p>Works with official command line AIs such as Claude Code, Codex and Antigravity, with your own API keys, and with local models through llama.cpp and Ollama.</p>
+    <p>A main AI divides the work and hands it to others. Repeated tasks become workflows and schedules. When a quota runs out, the next AI continues.</p>
+    <p class="act left"><a class="more" href="agent.html">See how the AIs work together</a></p>
+  </div>
+  <figure class="shot"><img src="img/order.webp" alt="Models and their order in AlphaZet" loading="lazy" width="1277" height="944"></figure>
+</div></section>
 
-<section class="s" id="agent"><div class="w split flip"><div><h2>Out of quota halfway?<br>The next one carries on.</h2><p>Line up your subscriptions, API keys and local models. When one runs dry, the next gets the work so far, so you do not have to explain it all again.</p><p class="act left"><a class="more" href="agent.html">See how the AIs work together</a></p></div><figure class="shot"><img src="img/order.webp" alt="Models and their order in AlphaZet" loading="lazy" width="1277" height="944"></figure></div></section>
+<section class="s" id="ide"><div class="w split">
+  <div>
+    <h2>A complete editor.</h2>
+    <p>Editor, terminal, Git and debugging are built in. Extensions install from Open VSX or from a file.</p>
+    <p>Build functions of your own, or turn the tools you use into packs for AlphaZet.</p>
+    <p class="act left"><a class="more" href="ide.html">See the editor and measurements</a></p>
+  </div>
+  <figure class="shot"><img src="img/ide.webp" alt="A Python program running in the IDE" loading="lazy" width="2240" height="1628"></figure>
+</div></section>
 
-<section class="s grey" id="create"><div class="w split"><div><h2>Made a picture?<br>Take it further.</h2><p>Turn it into a video, a 3D model, a character or something for your game. You see what is about to be sent and can change it first.</p><p class="act left"><a class="more" href="create.html">See media and next steps</a></p></div><figure class="shot"><img src="img/media.webp" alt="The media studio with real results" loading="lazy" width="2240" height="1628"></figure></div></section>
+<section class="s grey" id="software"><div class="w split flip">
+  <div>
+    <h2>Works with your professional programs.</h2>
+    <p>The AI writes a script, the program on your PC runs it, and the result is checked. Errors are returned and corrected. Supports Blender, FreeCAD, OpenSCAD, Rhino, SketchUp, AutoCAD, SolidWorks, Fusion, KiCad and others.</p>
+    <p class="act left"><a class="more" href="software.html">See all connected software</a></p>
+  </div>
+  <figure class="shot"><img src="img/run.webp" alt="A real chat: the AI made this part with OpenSCAD" loading="lazy" width="2240" height="1628"></figure>
+</div></section>
 
-<section class="s" id="ide"><div class="w split flip"><div><h2>Rather edit the code<br>yourself? Go ahead.</h2><p>Editor, terminal, Git, language servers, tests and debugging. Measured against VS Code and Zed on the same PC.</p><p class="act left"><a class="more" href="ide.html">See the IDE and the measurements</a></p></div><figure class="shot"><img src="img/ide.webp" alt="A Python program running in the IDE" loading="lazy" width="2240" height="1628"></figure></div></section>
+<section class="s" id="create"><div class="w split">
+  <div>
+    <h2>Packs that connect.</h2>
+    <p>The result of one pack goes straight to the next. Official packs and your own use the same interface.</p>
+    <p class="act left"><a class="more" href="create.html">See media and next steps</a><a class="more" href="packs.html">Browse the packs</a></p>
+  </div>
+  <figure class="shot"><img src="img/media.webp" alt="The media studio with real results" loading="lazy" width="2240" height="1628"></figure>
+</div>
+<div class="w">
+  <div class="six">
+    <div>
+      <h3>Picture to model</h3>
+      <p>Use a sketch or a generated picture as the reference for a 3D model in Blender.</p>
+    </div>
+    <div>
+      <h3>Model to film</h3>
+      <p>Render the model as a turntable video, then add music and narration.</p>
+    </div>
+    <div>
+      <h3>Requirement to part</h3>
+      <p>The AI writes the script from your specification, OpenSCAD or KiCad runs it, and the output is checked.</p>
+    </div>
+  </div>
+</div></section>
 
-<section class="s grey" id="trust"><div class="w"><h2>Your files stay on your PC.</h2><div class="bento"><div><h3>No account, no usage statistics</h3><p>Chats, settings and memory stay on your PC.</p></div><div><h3>Your sign-ins stay with their owners</h3><p>AlphaZet starts the official programs you installed. It does not read or pass on subscription credentials.</p></div><div><h3>Keys are kept by Windows</h3><p>API keys are stored in Windows Credential Manager.</p></div><div><h3>You approve what matters</h3><p>Changes to files are shown before they are written, and actions leave a record.</p></div></div></div></section>
+<section class="s grey" id="trust"><div class="w">
+  <h2>Light, private and within reach.</h2>
+  <div class="bento">
+    <div>
+      <h3>Low use of resources</h3>
+      <p>A native program without Electron. When idle it starts nothing in the background and opens no connections.</p>
+    </div>
+    <div>
+      <h3>Remote control and co-editing</h3>
+      <p>Control the PC from a phone, connect through a VPN, or edit together. Devices connect directly, without a relay server.</p>
+    </div>
+    <div>
+      <h3>Data stays on the PC</h3>
+      <p>All data stays on your PC. We run no server and neither collect nor keep any user data. With local models everything works offline; a connection is made only when you use a cloud service or download something.</p>
+    </div>
+    <div>
+      <h3>Confirmation before running</h3>
+      <p>The AI asks before it runs an external program. The installer is not signed yet, so Windows may show a warning.</p>
+    </div>
+  </div>
+</div></section>
 
-<section class="s center" id="get"><div class="w narrow"><img src="logo.png" alt="" width="84" height="84"><h2>Install only what you use.</h2><p class="lead">Free for noncommercial use. 21 official packs, each installed on its own.</p><p class="act"><a class="pill big" href="download.html">Download</a><a class="more" href="packs.html">Browse the packs</a></p></div></section>
+<section class="s" id="book"><div class="w center">
+  <h2>AlphaBook, the first of our programs to connect.</h2>
+  <p class="lead">Handwritten notes for Windows, Android, iPhone and iPad. With the models of AlphaZet it turns slides and talks into notes.</p>
+  <div class="sibling-grid">
+    <div class="sibling-card">
+      <h3>AlphaBook 0.1.0 beta</h3>
+      <p>Notes stay on your device. No account is needed.</p>
+      <p class="act"><a class="more" href="https://hue-auo.github.io/AlphaBook/index.html">Explore AlphaBook</a><a class="more" href="https://hue-auo.github.io/AlphaBook/download.html">Download info</a></p>
+    </div>
+    <div class="sibling-card">
+      <h3>What comes next</h3>
+      <p>Photos, films, music, design and office programs, and a place for scanned packs. Dates may change.</p>
+      <p class="act"><a class="more" href="https://hue-auo.github.io/index.html#development">Read the plans</a><a class="more" href="https://hue-auo.github.io/index.html">About Infinite Response Studio</a></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="s" id="community"><div class="w center"><h2>Take part</h2><div class="six">
+<div><h3>Report a problem</h3><p>Name the version, the steps and the result. Please leave out keys, passwords and personal data.</p><p class="act left"><a class="more" href="https://github.com/Hue-auo/AlphaZet/issues">Report</a></p></div>
+<div><h3>Discuss</h3><p>Ask questions, share how you work, or suggest a function.</p><p class="act left"><a class="more" href="https://github.com/Hue-auo/AlphaZet/discussions">Discussions</a></p></div>
+<div><h3>Share a pack</h3><p>Post your .vsix pack in the discussions. Check where a pack comes from before you install it.</p><p class="act left"><a class="more" href="https://github.com/Hue-auo/AlphaZet/discussions/categories/show-and-tell">Share and browse</a><a class="more" href="https://hue-auo.github.io/AlphaZet/packs.html#make">How to make one</a></p></div></div>
+<p class="cap">A place for scanned and signed packs, to be installed inside AlphaZet, is planned for the second half of 2027.</p></div></section>
+<section class="s grey center" id="get"><div class="w narrow">
+  <img src="logo.png" alt="" width="84" height="84">
+  <h2>Report, suggest, share.</h2>
+  <p class="lead">Free for noncommercial use, with 21 official packs. The template is public, and you are welcome to share the .vsix packs you make.</p>
+  <p class="act">
+    <a class="pill big" href="download.html">Download AlphaZet</a>
+    <a class="more" href="https://github.com/Hue-auo/AlphaZet/issues">GitHub Issues</a>
+    <a class="more" href="packs.html#make">Make a .vsix pack</a>
+  </p>
+  <p class="cap">Community: <a href="https://discord.gg/Vv7RdPXV8Y">Discord</a> · <a href="support.html">Support the work</a></p>
+</div></section>
 </main>
-<footer><div class="w"><p>Claude and Claude Code are trademarks of Anthropic, Codex of OpenAI, Antigravity and Gemini of Google, Windows, Office and Visual Studio Code of Microsoft. Other names belong to their owners. AlphaZet has no affiliation with or endorsement by these companies or Alphabet Inc.</p><p class="links"><a href="legal.html#terms">Terms of use</a><a href="legal.html#privacy">Privacy policy</a><a href="legal.html#marks">Trademarks and comparisons</a><a href="https://github.com/Hue-auo/AlphaZet">GitHub</a><a href="download.html#support">Help the project</a></p></div></footer>
-<script src="parts.en.js"></script><script src="data.en.js"></script><script src="web.js"></script></body></html>
+
+<footer><div class="w">
+  <p><b>無限響應工作室 Infinite Response Studio</b> · © 2027 無限響應工作室</p>
+  <p>Claude and Claude Code are trademarks of Anthropic, Codex of OpenAI, Antigravity, Gemini and Android of Google, Windows, Office and Visual Studio Code of Microsoft, Samsung and Samsung Notes of Samsung Electronics. Other names belong to their owners. Our projects have no affiliation with or endorsement by these organizations.</p>
+  <p class="links">
+    <a href="index.html">AlphaZet</a>
+    <a href="https://hue-auo.github.io/AlphaBook/index.html">AlphaBook</a>
+    <a href="https://hue-auo.github.io/index.html#development">Plans</a>
+    <a href="https://hue-auo.github.io/index.html">Studio</a>
+    <a href="support.html">Support</a>
+    <a href="legal.html#terms">Terms of use</a>
+    <a href="legal.html#privacy">Privacy policy</a>
+    <a href="legal.html#marks">Trademarks and comparisons</a>
+    <a href="https://github.com/Hue-auo/AlphaZet">GitHub</a>
+    <a href="download.html#support">Help the project</a>
+  </p>
+</div></footer>
+<script src="parts.en.js"></script><script src="data.en.js"></script><script src="web.js"></script>
+</body></html>

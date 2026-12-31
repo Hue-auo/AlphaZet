@@ -2,11 +2,20 @@
 
 [繁體中文](README.zh-TW.md)
 
-AlphaZet is a native AI workbench for Windows, written in Rust. It brings together AI chat, software development, media generation and your professional programs. This repository holds the installer, the packages and the release notes; the source code is not public.
+**One AI runs out of quota, and the work stops. Another writes a script, and you still have to run it yourself.** AlphaZet puts the AIs you already use into one window, lets the next one continue when a quota ends, and has your own programs run the result.
 
-[Website and 30 second video](https://hue-auo.github.io/AlphaZet/) · [Download](../../releases/latest) · [Discussions](../../discussions)
+![Describe a part, a local model writes it, OpenSCAD runs it, and the next AI takes over when a quota ends](docs/img/demo.gif)
 
-![A part and its chat in AlphaZet](docs/img/run.webp)
+- **Agents that share the work**: Claude Code, Codex, Antigravity, your API keys and local models (llama.cpp, Ollama).
+- **Real programs, real files**: Blender, FreeCAD, OpenSCAD, KiCad, Godot and more. The AI asks before it runs one, and errors go back to be fixed.
+- **Native Rust, no Electron**: about 79 MB of memory when idle, and nothing started in the background.
+- **Your data stays with you**: no server of ours, no account, no telemetry. Works offline with local models.
+
+**[Download for Windows 11](../../releases/latest)** · [Website and film](https://hue-auo.github.io/AlphaZet/) · [Discussions](../../discussions) · [Discord](https://discord.gg/Vv7RdPXV8Y) · [Write a pack](template/GUIDE.en.md)
+
+Free for noncommercial use. This repository holds the installer, the packages, the pack template and the documents; the source code of the program is not public.
+
+> This is still an early version. It may be unstable or behave in unexpected ways. Please back up important data first, and report any problems you find.
 
 ## Features
 
@@ -18,7 +27,7 @@ AlphaZet is a native AI workbench for Windows, written in Rust. It brings togeth
 
 ## Installation
 
-1. Requirements: Windows 10 or 11, 64-bit. A graphics card is recommended for local models and media.
+1. Requirements: Windows 11, 64-bit. A graphics card is recommended for local models and media.
 2. Download `AlphaZet-Setup.exe` from [Releases](../../releases/latest).
 3. Compare the hash with `SHA256SUMS.txt`:
 
@@ -69,6 +78,10 @@ See [PRIVACY.md](PRIVACY.md).
 ## Problems
 
 In the program, Help → Report a Problem fills in the version for you, or use [Issues](../../issues) directly. Questions and ideas are welcome in the [Discussions](../../discussions). For security matters see [SECURITY.md](SECURITY.md).
+
+## AlphaBook
+
+The note app AlphaBook 0.1.0 Beta is the first program of our own that works with AlphaZet, for Windows, Android, iPhone and iPad. Downloads and steps are on the [download page](https://hue-auo.github.io/AlphaZet/download.html#book).
 
 ## Licence
 

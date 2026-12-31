@@ -1,6 +1,6 @@
 # Changelog / 版本紀錄
 
-## 1.0.0 Beta
+## 1.0.0
 
 **新增 / Added**
 
@@ -10,6 +10,7 @@
 - 「下一步」：成品可接續為影片、3D 模型、角色或遊戲素材。 / Next step carries a result on.
 - 工作流排程、從中斷處繼續，以及成品來源清單。 / Schedules, going on after a stop, and a list of origins.
 - 繪圖板、連線視窗、可自訂的備援順序與 Gemini 網頁套件。 / Drawing board, connections window, backup order, Gemini web package.
+- 手機遠端操控、裝置直連 VPN 與共同編輯套件，安裝後提供導覽。 / Packages for remote control from a phone, a direct VPN and co-editing, each with a guide after installation.
 - 套件開發模板。 / Template for packages.
 - 編輯器支援 Arduino、Verilog、SystemVerilog 與 VHDL。 / Arduino, Verilog, SystemVerilog and VHDL in the editor.
 - 3D 檢視顯示貼圖、材質與頂點顏色。 / The 3D view shows textures, materials and corner colours.

@@ -2,11 +2,20 @@
 
 [English](README.md)
 
-AlphaZet 是 Windows 原生的 AI 工作台，以 Rust 撰寫，整合 AI 對話、程式開發、影音生成與專業軟體串接。本倉庫提供安裝程式、套件與版本說明；原始碼不公開。
+**一個 AI 額度用完，工作就停了；另一個寫好腳本，還要您自己拿去執行。** AlphaZet 把您已經在用的 AI 放進同一個視窗：額度用盡時由下一個接手，寫好的腳本交給您電腦上的軟體執行。
 
-[網站與 30 秒影片](https://hue-auo.github.io/AlphaZet/index.zh.html) · [下載](../../releases/latest) · [討論區](../../discussions)
+![描述零件、由本機模型撰寫、OpenSCAD 執行，額度用盡時由下一個 AI 接手](docs/img/demo.zh.gif)
 
-![AlphaZet 中的零件與對話](docs/img/run.zh.webp)
+- **多個 Agent 分工**：Claude Code、Codex、Antigravity、API 金鑰與本機模型（llama.cpp、Ollama）。
+- **實際操作軟體**：Blender、FreeCAD、OpenSCAD、KiCad、Godot 等。執行前先徵求同意，出錯時自動交回修正。
+- **Rust 原生，不用 Electron**：閒置時約 79 MB 記憶體，不在背景啟動程式。
+- **資料留在您的電腦**：沒有伺服器、不需帳號、沒有遙測，搭配本機模型可離線使用。
+
+**[下載 Windows 11 版](../../releases/latest)** · [網站與影片](https://hue-auo.github.io/AlphaZet/index.zh.html) · [討論區](../../discussions) · [Discord](https://discord.gg/Vv7RdPXV8Y) · [製作套件](template/開發指南.md)
+
+非商業用途免費。本倉庫提供安裝程式、套件、套件範本與文件，主程式的原始碼不公開。
+
+> 本軟體仍屬早期版本，可能出現不穩定或未預期的情況。使用前請備份重要資料，並歡迎回報問題。
 
 ## 主要功能
 
@@ -18,7 +27,7 @@ AlphaZet 是 Windows 原生的 AI 工作台，以 Rust 撰寫，整合 AI 對話
 
 ## 安裝
 
-1. 系統需求：Windows 10 或 11（64 位元）。本機模型與影音生成建議配備獨立顯示卡。
+1. 系統需求：Windows 11（64 位元）。本機模型與影音生成建議配備獨立顯示卡。
 2. 於 [Releases](../../releases/latest) 下載 `AlphaZet-Setup.exe`。
 3. 核對 `SHA256SUMS.txt` 中的雜湊值：
 
@@ -69,6 +78,10 @@ AlphaZet 是 Windows 原生的 AI 工作台，以 Rust 撰寫，整合 AI 對話
 ## 回報問題
 
 程式內的「說明 → 回報問題」會帶入版本，或直接使用 [Issues](../../issues)；一般問題與想法請到 [討論區](../../discussions)。安全性問題請依 [SECURITY.md](SECURITY.md) 回報。
+
+## AlphaBook
+
+手寫筆記 AlphaBook 0.1.0 Beta 是第一個與 AlphaZet 搭配的自家程式，適用 Windows、Android、iPhone 與 iPad。下載與安裝步驟見[下載頁](https://hue-auo.github.io/AlphaZet/download.zh.html#book)。
 
 ## 授權
 
