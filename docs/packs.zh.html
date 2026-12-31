@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1"><title>套件與語言 | AlphaZet</title><meta name="description" content="AlphaZet 官方套件，以及如何製作自己的套件與翻譯。"><meta property="og:title" content="套件與語言 | AlphaZet"><meta property="og:description" content="AlphaZet 官方套件，以及如何製作自己的套件與翻譯。"><meta property="og:type" content="website"><meta property="og:image" content="card.png"><link rel="icon" href="logo.png"><link rel="alternate" hreflang="en" href="packs.html"><link rel="stylesheet" href="parts.css"><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="web.css"></head><body>
-<nav><div class="w"><a class="back" hidden href="https://hue-auo.github.io/index.zh.html">‹ 返回</a><a class="brand" href="index.zh.html"><img src="logo.png" alt="" width="22" height="22">AlphaZet</a><a href="agent.zh.html">AI</a><a href="software.zh.html">軟體串接</a><a href="create.zh.html">影音創作</a><a href="ide.zh.html">IDE</a><a href="packs.zh.html" aria-current=page>套件</a><a href="https://hue-auo.github.io/index.zh.html#development">計畫</a><a href="support.zh.html">贊助</a><a class="lang" href="packs.html" lang="en">English</a><a class="pill" href="download.zh.html">下載</a><button class="menu" type="button" aria-expanded="false">選單</button></div></nav>
-<main id="top">
+<nav><div class="w"><a class="back" hidden href="https://hue-auo.github.io/index.zh.html">‹ 返回</a><a class="brand" href="index.zh.html"><img src="logo.png" alt="" width="22" height="22">AlphaZet</a><a href="agent.zh.html">AI</a><a href="software.zh.html">軟體串接</a><a href="create.zh.html">影音創作</a><a href="ide.zh.html">IDE</a><a href="packs.zh.html" aria-current=page>套件</a><a href="https://hue-auo.github.io/index.zh.html#development">計畫</a><a href="support.zh.html">贊助</a><a class="lang" href="packs.html" lang="en">English</a><a class="pill" href="download.zh.html">下載</a><a href="https://hue-auo.github.io/index.zh.html">工作室</a><button class="menu" type="button" aria-expanded="false">選單</button></div></nav>
+<!--short--><main id="top">
 <header class="hero small"><h1>依需求<br>安裝套件。</h1></header>
 
 <section class="s first" id="try"><div class="w"><div class="seg4" role="tablist" aria-label="套件示範"></div><div class="pack"><div class="about"></div><div class="stage"><iframe title="套件示範"></iframe></div></div><p class="cap">示意，數值為模擬</p></div></section>
@@ -9,10 +9,10 @@
 <section class="s grey" id="all"><div class="w"><h2>官方套件</h2><div id="packs"></div></div></section>
 
 <section class="s" id="make"><div class="w"><h2>套件開發：<br>統一的串接介面。</h2>
-<p class="lead">套件為單一 <code>.vsix</code> 檔案。範本與開發指南均已公開，不需要 Node.js，也不必修改主程式。自製套件可與官方套件相互銜接。</p>
-<div class="cards"><div><h3>下一步</h3><p>宣告套件可接收的成品：圖片、3D 模型、影片、分層檔或角色。其他套件產出這類成品時，即可選擇交由您的套件處理。</p></div><div><h3>串接軟體</h3><p>以一份 JSON 描述軟體的位置、執行與檢查方式，供 AI 使用。執行前會先徵求使用者同意。官方工程套件採用相同格式。</p></div><div><h3>頁面與 AI 工具</h3><p>以 HTML 撰寫頁面，透過 <code>az.js</code> 使用檔案、AI、影音與本機模型，也能提供工具給對話中的 AI 呼叫。</p></div><div><h3>檔案檢視器</h3><p>指定副檔名，以您的頁面開啟該類檔案。</p></div><div><h3>語言</h3><p>翻譯一份文字表，新的語言就會出現在設定的選單中。</p></div><div><h3>一致的規範</h3><p>串接介面具有版本編號，目前為 1。打包工具會檢查格式、缺漏檔案與誤放的金鑰，並產生檢查碼。</p></div></div>
+<p class="lead">範本與指南已公開，自製套件可與官方套件銜接。</p>
+<div class="cards"><div><h3>下一步</h3><p>接收其他套件的成品，繼續處理。</p></div><div><h3>串接軟體</h3><p>以一份 JSON 描述軟體，供 AI 使用。執行前會先徵求同意。</p></div><div><h3>頁面與 AI 工具</h3><p>以 HTML 製作頁面，並提供工具給 AI。</p></div><div><h3>檔案檢視器</h3><p>指定副檔名，以您的頁面開啟該類檔案。</p></div><div><h3>語言</h3><p>翻譯一份文字表，新的語言就會出現在設定的選單中。</p></div><div><h3>一致的規範</h3><p>打包工具會檢查格式、檔案與金鑰。</p></div></div>
 <p class="act"><a class="pill big" href="https://github.com/Hue-auo/AlphaZet/tree/main/template">套件範本</a><a class="more" href="https://github.com/Hue-auo/AlphaZet/blob/main/template/%E9%96%8B%E7%99%BC%E6%8C%87%E5%8D%97.md">閱讀開發指南</a></p>
-<p class="fine">遠端操控、VPN、共同編輯與 SSH 涉及系統權限，目前不開放其他套件呼叫。AlphaBook 套件採用另一種已簽章的格式（.abpack），未來將朝同一套串接介面整合。</p></div></section>
+<p class="fine">遠端操控、VPN、共同編輯與 SSH 目前不開放其他套件呼叫。</p></div></section>
 <section class="s grey" id="community"><div class="w center"><h2>參與</h2><div class="six">
 <div><h3>回報問題</h3><p>說明版本、操作步驟與結果。請勿張貼金鑰、密碼或個人資料。</p><p class="act left"><a class="more" href="https://github.com/Hue-auo/AlphaZet/issues">前往回報</a></p></div>
 <div><h3>討論</h3><p>提問、交流用法，或提出希望加入的功能。</p><p class="act left"><a class="more" href="https://github.com/Hue-auo/AlphaZet/discussions">前往討論區</a></p></div>
