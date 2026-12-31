@@ -4,7 +4,7 @@
 
 **一個 AI 額度用完，工作就停了；另一個寫好腳本，還要您自己拿去執行。** AlphaZet 是 Windows 原生的 IDE，把您已經在用的 AI 放進同一個視窗：額度用盡時由下一個接手，寫好的腳本交給您電腦上的軟體執行。
 
-![描述零件、由本機模型撰寫、OpenSCAD 執行，額度用盡時由下一個 AI 接手](docs/img/demo.zh.gif)
+![編輯器標出錯誤，AI 寫入修正，程式執行成功；額度用盡時由下一個 AI 接手](docs/img/demo.zh.gif)
 
 - **完整的 IDE**：編輯器、終端機、Git、測試、偵錯、Jupyter 筆記本與 Open VSX 擴充。
 - **多個 Agent 分工**：Claude Code、Codex、Antigravity、API 金鑰與本機模型（llama.cpp、Ollama）。

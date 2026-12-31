@@ -4,7 +4,7 @@
 
 **One AI runs out of quota, and the work stops. Another writes a script, and you still have to run it yourself.** AlphaZet is a native IDE for Windows that puts the AIs you already use into one window, lets the next one continue when a quota ends, and has your own programs run the result.
 
-![Describe a part, a local model writes it, OpenSCAD runs it, and the next AI takes over when a quota ends](docs/img/demo.gif)
+![An error is marked in the editor, the AI writes the fix, the program runs, and the next AI takes over when a quota ends](docs/img/demo.gif)
 
 - **A complete IDE**: editor, terminal, Git, tests, debugging, Jupyter notebooks and Open VSX extensions.
 - **Agents that share the work**: Claude Code, Codex, Antigravity, your API keys and local models (llama.cpp, Ollama).
