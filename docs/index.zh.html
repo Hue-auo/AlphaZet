@@ -25,7 +25,7 @@
   <a href="packs.zh.html">套件</a>
   <a href="https://hue-auo.github.io/index.zh.html#development">計畫</a>
   <a href="support.zh.html">贊助</a>
-  <a class="lang" href="index.html" lang="en">English</a>
+  <button class="share" type="button" aria-label="分享"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M8 7.5 12 3.5l4 4M6 11.5H5v8.5h14v-8.5h-1"/></svg><span>分享</span><em role="status" hidden>已複製連結</em></button><a class="lang" href="index.html" lang="en">English</a>
   <a class="pill" href="download.zh.html">下載</a>
   <a class="home" href="https://hue-auo.github.io/index.zh.html">工作室</a><button class="menu" type="button" aria-expanded="false">選單</button>
 </div></nav>
@@ -179,4 +179,4 @@
   </p>
 </div></footer>
 <script src="parts.js"></script><script src="data.js"></script><script src="web.js"></script>
-<script>(()=>{const b=document.querySelector('.back');if(!b)return;const see=()=>{b.hidden=!(document.referrer.startsWith(location.origin+'/')&&history.length>1&&(!window.navigation||navigation.canGoBack))};see();addEventListener('pageshow',see);b.addEventListener('click',e=>{e.preventDefault();history.back()})})()</script></body></html>
+<script>(()=>{const b=document.querySelector('.back');if(!b)return;const see=()=>{b.hidden=!(document.referrer.startsWith(location.origin+'/')&&history.length>1&&(!window.navigation||navigation.canGoBack))};see();addEventListener('pageshow',see);b.addEventListener('click',e=>{e.preventDefault();history.back()})})()</script><script>(()=>{const b=document.querySelector('.share');if(!b)return;const t=b.querySelector('em');b.onclick=async()=>{const u=location.origin+location.pathname;if(matchMedia('(pointer:coarse)').matches&&navigator.share){try{await navigator.share({title:document.title,url:u})}catch{}return}try{await navigator.clipboard.writeText(u)}catch{const i=document.createElement('textarea');i.value=u;document.body.append(i);i.select();document.execCommand('copy');i.remove()}t.hidden=false;clearTimeout(b.t);b.t=setTimeout(()=>{t.hidden=true},1600)}})()</script></body></html>
