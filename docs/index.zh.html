@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="book.css">
 </head><body>
 <nav><div class="w">
-  <a class="back" href="https://hue-auo.github.io/index.zh.html">‹ 返回</a><a class="brand" href="index.zh.html"><img src="logo.png" alt="" width="22" height="22">AlphaZet</a>
+  <a class="back" hidden href="https://hue-auo.github.io/index.zh.html">‹ 返回</a><a class="brand" href="index.zh.html"><img src="logo.png" alt="" width="22" height="22">AlphaZet</a>
   <a href="agent.zh.html">AI</a>
   <a href="software.zh.html">軟體串接</a>
   <a href="create.zh.html">影音創作</a>
@@ -178,4 +178,4 @@
   </p>
 </div></footer>
 <script src="parts.js"></script><script src="data.js"></script><script src="web.js"></script>
-<script>document.querySelector('.back')?.addEventListener('click',e=>{if(history.length>1&&document.referrer.startsWith(location.origin)){e.preventDefault();history.back()}})</script></body></html>
+<script>(()=>{const b=document.querySelector('.back');if(!b)return;const see=()=>{b.hidden=!(document.referrer.startsWith(location.origin+'/')&&history.length>1&&(!window.navigation||navigation.canGoBack))};see();addEventListener('pageshow',see);b.addEventListener('click',e=>{e.preventDefault();history.back()})})()</script></body></html>
