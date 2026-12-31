@@ -11,10 +11,10 @@
 
 <link rel="icon" href="logo.png">
 <link rel="alternate" hreflang="en" href="index.html">
-<link rel="stylesheet" href="parts.css">
-<link rel="stylesheet" href="site.css">
-<link rel="stylesheet" href="web.css">
-<link rel="stylesheet" href="book.css">
+<link rel="stylesheet" href="parts.css?v=90cea3f2">
+<link rel="stylesheet" href="site.css?v=03679f4e">
+<link rel="stylesheet" href="web.css?v=17940cbe">
+<link rel="stylesheet" href="book.css?v=4028c9f6">
 </head><body>
 <nav><div class="w">
   <a class="back" hidden href="https://hue-auo.github.io/index.zh.html">‹ 返回</a><a class="brand" href="index.zh.html"><img src="logo.png" alt="" width="22" height="22">AlphaZet</a>
@@ -105,6 +105,7 @@
   </div>
 </div></section>
 
+<section class="s" id="connect"><div class="w center"><h2>AlphaConnect</h2><p class="lead">以手機、平板或另一台電腦操控您的 Windows 電腦。</p><div class="six feats"><div><h3>遠端桌面</h3><p>即時畫面與聲音，支援觸控、鍵盤與滑鼠。</p></div><div><h3>AI 對話</h3><p>接續電腦上的對話，並回覆允許請求。</p></div><div><h3>檔案傳輸</h3><p>手機與電腦雙向傳送檔案與照片。</p></div></div><p class="cap">在 AlphaZet 安裝「遠端控制」套件後，以手機掃描 QR Code 配對。適用 Android 11 以上、iPhone、iPad，其他電腦以瀏覽器使用。裝置直接連線，全程加密，不需帳號。</p></div></section>
 <section class="s grey" id="trust"><div class="w">
   <h2>輕量、安全、可遠端使用。</h2>
   <div class="bento">
@@ -178,5 +179,5 @@
     <a href="download.zh.html#support">協助開發</a>
   </p>
 </div></footer>
-<script src="parts.js"></script><script src="data.js"></script><script src="web.js"></script>
+<script src="parts.js?v=95aef247"></script><script src="data.js?v=278ffa2b"></script><script src="web.js?v=58bb15bc"></script>
 <script>(()=>{const b=document.querySelector('.back');if(!b)return;const see=()=>{b.hidden=!(document.referrer.startsWith(location.origin+'/')&&history.length>1&&(!window.navigation||navigation.canGoBack))};see();addEventListener('pageshow',see);b.addEventListener('click',e=>{e.preventDefault();history.back()})})()</script><script>(()=>{const b=document.querySelector('.share');if(!b)return;const t=b.querySelector('em');b.onclick=async()=>{const u=location.origin+location.pathname;if(matchMedia('(pointer:coarse)').matches&&navigator.share){try{await navigator.share({title:document.title,url:u})}catch{}return}try{await navigator.clipboard.writeText(u)}catch{const i=document.createElement('textarea');i.value=u;document.body.append(i);i.select();document.execCommand('copy');i.remove()}t.hidden=false;clearTimeout(b.t);b.t=setTimeout(()=>{t.hidden=true},1600)}})()</script></body></html>
