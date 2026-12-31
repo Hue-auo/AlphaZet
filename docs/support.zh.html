@@ -17,16 +17,13 @@
 <link rel="stylesheet" href="book.css">
 </head><body>
 <nav><div class="w">
-  <a class="brand" href="index.zh.html"><img src="logo.png" alt="" width="22" height="22">AlphaZet</a>
+  <a class="back" href="https://hue-auo.github.io/index.zh.html">‹ 返回</a><a class="brand" href="index.zh.html"><img src="logo.png" alt="" width="22" height="22">AlphaZet</a>
   <a href="agent.zh.html">AI</a>
   <a href="software.zh.html">軟體串接</a>
   <a href="create.zh.html">影音創作</a>
   <a href="ide.zh.html">IDE</a>
   <a href="packs.zh.html">套件</a>
   <a href="https://hue-auo.github.io/index.zh.html#development">計畫</a>
-  <span class="nav-sep" aria-hidden="true"></span>
-  <a href="https://hue-auo.github.io/AlphaBook/index.zh.html">AlphaBook</a>
-  <a href="https://hue-auo.github.io/index.zh.html">工作室</a>
   <a href="support.zh.html" aria-current="page">贊助</a>
   <a class="lang" href="support.html" lang="en">English</a>
   <a class="pill" href="download.zh.html">下載</a>
@@ -107,4 +104,4 @@
   </p>
 </div></footer>
 <script src="parts.js"></script><script src="web.js"></script>
-</body></html>
+<script>document.querySelector('.back')?.addEventListener('click',e=>{if(history.length>1&&document.referrer.startsWith(location.origin)){e.preventDefault();history.back()}})</script></body></html>
