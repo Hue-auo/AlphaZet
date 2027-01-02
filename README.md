@@ -82,7 +82,7 @@ In the program, Help → Report a Problem fills in the version for you, or use [
 
 ## AlphaBook
 
-The note app AlphaBook 0.1.0 Beta is the first program of our own that works with AlphaZet, for Windows, Android, iPhone and iPad. Downloads and steps are on the [download page](https://hue-auo.github.io/AlphaZet/download.html#book).
+The note app AlphaBook 1.1.0 Beta is the first program of our own that works with AlphaZet, for Windows, Android, iPhone and iPad. Downloads and steps are on the [download page](https://hue-auo.github.io/AlphaZet/download.html#book).
 
 ## Licence
 

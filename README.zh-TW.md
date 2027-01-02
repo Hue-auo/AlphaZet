@@ -82,7 +82,7 @@
 
 ## AlphaBook
 
-手寫筆記 AlphaBook 0.1.0 Beta 是第一個與 AlphaZet 搭配的自家程式，適用 Windows、Android、iPhone 與 iPad。下載與安裝步驟見[下載頁](https://hue-auo.github.io/AlphaZet/download.zh.html#book)。
+手寫筆記 AlphaBook 1.1.0 Beta 是第一個與 AlphaZet 搭配的自家程式，適用 Windows、Android、iPhone 與 iPad。下載與安裝步驟見[下載頁](https://hue-auo.github.io/AlphaZet/download.zh.html#book)。
 
 ## 授權
 
