@@ -46,6 +46,8 @@ No Node.js and no build step are required. Packaging uses Windows PowerShell 5.1
 | `alphabet.pages` | No | Pages inside the topic window: `[{"key", "file", "zh", "en", "icon"}]`. |
 | `alphabet.opens` | No | Editor tab viewers by extension: `[{"ext": [...], "file", "key"?, "zh", "en", "icon"?}]`. |
 | `alphabet.tools` | No | AI tools: `[{"name", "zh", "en", "page", "words", "asks", "about"}]`. |
+| `alphabet.terminals` | No | Terminals offered on a phone or another PC through AlphaConnect: `[{"id", "title" (Chinese), "titleEn", "command"}]`, at most 12. The command runs on this PC when the user opens it. |
+| `skills/<name>/SKILL.md` | No | Skills the package brings (a folder inside `extension/`, format of agentskills.io). All AIs share them; they go when the package is switched off or removed. |
 
 ## 4. The Interface (`/az.js`)
 

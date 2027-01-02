@@ -1,6 +1,20 @@
 # Changelog / 版本紀錄
 
-## 1.0.0
+## 1.0.0（2027-01-02）
+
+**新增 / Added**
+
+- AI 技能頁：所有 AI 共用，可上傳、從 GitHub 安裝、請 AI 撰寫，並一次管理多個。套件也能自帶技能。 / A page of AI skills shared by all AIs: upload, install from GitHub, let an AI write one, manage several at once. Packages can bring skills.
+- AlphaConnect Windows 版，兩台電腦共用剪貼簿，並可開啟 SSH 主機與套件提供的終端機。 / AlphaConnect for Windows with one clipboard for both computers, SSH hosts and terminals offered by packages.
+- AI 工作途中可繼續輸入訊息。 / Messages can be written while the AI works.
+
+**修正 / Fixed**
+
+- 支援更多模型的工具呼叫格式；服務忙碌或沒有回覆時自動重試，額度較小時自動縮減內容。 / More kinds of tool calls are understood; busy or silent services are asked again, and requests fit small quotas.
+- 在編輯區打字後，AI 會繼續寫入並保留您的修改。 / The AI goes on writing after you type in the editor and keeps your changes.
+- 遠端桌面不再每 45 秒斷線。 / The remote desktop no longer closes every 45 seconds.
+
+## 1.0.0 Final（2027-01-01）
 
 **新增 / Added**
 
